@@ -385,8 +385,10 @@ body.hero-on::before{background:var(--band,var(--hero-bg))}
 .rtn .ic{flex:none;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:var(--c);display:grid;place-items:center}
 .rtn .ic svg{width:22px;height:22px}
 .rtn .tx{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}
-.rtn .tx b{display:block;font-weight:500;font-size:16.5px}
-.rtn .tx span{display:block;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtn .tx b{display:block;font-weight:500;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.rtn .tx span{display:block;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);margin-top:3px}
+.go.round{width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.go.round svg{width:20px;height:20px;margin-left:3px}
 .go{flex:none;font-family:var(--f-ui);font-weight:700;font-size:14px;border:0;border-radius:99px;padding:10px 16px;background:var(--c);color:#fff;display:inline-flex;align-items:center;gap:6px}
 .go svg{width:16px;height:16px}
 .wk-list{display:flex;flex-direction:column}
@@ -503,16 +505,20 @@ body.hero-on::before{background:var(--band,var(--hero-bg))}
 .preview small{font-family:var(--f-ui);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field input[type=number],.field input[type=date],.field select{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px}
-.eitem{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.eitem:first-child{border-top:0}
-.eitem .n{flex:1;min-width:0;font-weight:500}
+.eitem{padding:10px 0;border-top:1px solid var(--line)}
+.eitem:first-child{border-top:0;padding-top:2px}
+.eitem .etop{display:flex;align-items:flex-start;gap:6px}
+.eitem .eflds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.eitem .eflds.one{grid-template-columns:minmax(0,1fr)}
+.eitem .eflds>span{min-width:0}
+.eitem .n{flex:1;min-width:0;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
 .eitem .n small{display:block;font-family:var(--f-ui);font-size:12px;color:var(--muted);font-weight:400}
-.eitem input,.eitem select{width:64px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 6px;font-family:var(--f-ui);font-size:14px;text-align:center}
-.eitem select{width:78px}
+.eitem input,.eitem select{height:42px;box-sizing:border-box;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 6px;font-family:var(--f-ui);font-size:14px;text-align:center}
+.eitem select{width:100%}
 .eitem .mv{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0;color:var(--ink)}
 .eitem .mv svg{width:14px;height:14px}
 .eitem .mv[disabled]{opacity:.3}
-.mini-lbl{font-family:var(--f-ui);font-size:10.5px;color:var(--muted);text-align:center;display:block;margin-bottom:2px}
+.mini-lbl{font-family:var(--f-ui);font-size:10.5px;color:var(--muted);text-align:left;display:block;margin:0 0 3px 2px}
 .sumrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
 .sumrow div{background:var(--bg);border-radius:12px;padding:10px 12px}
 .sumrow small{display:block;font-family:var(--f-ui);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -625,6 +631,8 @@ body.resting .toast{bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-botto
 @media (prefers-reduced-motion: reduce){.sets input.glow{animation:none}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){.hday{font-size:36px}.tiles b,.big3 b{font-size:26px}.cd{font-size:12px}}
+
+.hero .hday.long{font-size:26px;line-height:1.12}
 </style>
 </head>
 <body>
@@ -713,8 +721,16 @@ const DEF_EX = () => [].concat(
   EX("Tríceps","fuerza","Extensión en polea","Press francés","Extensión por encima de la cabeza","Fondos en banco","Press cerrado"),
   EX("Core","fuerza","Crunch","Elevación de piernas","Rueda abdominal","Russian twist"),
   EX("Core","tiempo","Plancha","Plancha lateral"),
+  EX("Pecho","fuerza","Press inclinado en máquina","Aperturas en contractora (pec deck)","Apertura a una mano en polea"),
+  EX("Espalda","fuerza","Jalón al pecho con agarre prono","Jalón con agarre neutro estrecho","Jalón en máquina con agarre fijo","Jalón iso-lateral frontal (plate loaded)","Remo en T (T-bar)","Remo en máquina lineal con agarre cerrado","Remo lineal a una mano"),
+  EX("Hombro","fuerza","Elevación lateral en polea o máquina","Press de hombro en máquina o multipower"),
+  EX("Tríceps","fuerza","Extensión de tríceps en polea alta con cuerda"),
+  EX("Pierna","fuerza","Peso muerto rumano con mancuernas","Curl femoral sentado","Curl femoral tumbado","Sentadilla hack","Gemelos en prensa","Extensión de cadera en máquina","Puente de glúteo"),
+  EX("Core","fuerza","Crunch en polea o máquina","Crunch en banco","Dead bug","Pallof press en polea"),
   EX("Cardio","cardio","Cinta","Bicicleta estática","Elíptica","Remo (máquina)","Escaladora","Comba","Correr al aire libre")
 );
+/* Otras formas de llamar a los ejercicios base, para el buscador */
+const EX_KW = {"press-banca-con-mancuernas":"press de banca plano banco","press-banca":"press de banca barra","curl-predicador":"banco scott barra z biceps","press-frances":"barra z triceps","prensa":"prensa de piernas inclinada","plancha":"frontal","elevacion-de-gemelos":"gemelos en maquina de pie","curl-con-mancuernas":"alterno biceps","press-de-hombro-con-mancuernas":"sentado","extension-de-cuadriceps":"en maquina","zancadas":"con mancuernas","elevaciones-laterales":"con mancuernas","press-en-maquina":"press de pecho","hip-thrust":"maquina barra gluteo","sentadilla-goblet":"mancuerna","sentadilla":"con barra","jalon-al-pecho":"lat pulldown","jalon-al-pecho-con-agarre-prono":"lat pulldown","jalon-en-maquina-con-agarre-fijo":"lat pulldown rigido","jalon-iso-lateral-frontal-plate-loaded":"lat pulldown una mano discos","remo-en-maquina-lineal-con-agarre-cerrado":"linear row","remo-lineal-a-una-mano":"linear row","pajaros":"posterior","face-pull":"polea","extension-en-polea":"triceps","aperturas-en-contractora-pec-deck":"maquina","puente-de-gluteo":"gluteo","extension-de-cadera-en-maquina":"gluteo","dead-bug":"core"};
 /* Valores aproximados por 100 g. u = nombre de la porción, ug = gramos de la porción */
 const F = (cat, name, kcal, p, c, f, u, ug) => ({id:slug(name), cat, name, kcal, p, c, f, u:u||"", ug:ug||0});
 const DEF_FOODS = () => [
@@ -772,6 +788,7 @@ if (!state || !Array.isArray(state.workouts) || (!state.v3 && state.workouts.len
 state.v2 = true; state.v3 = true;
 ["ex","routines","workouts","foods","combos","body"].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
 if (!state.ex.length) state.ex = DEF_EX();
+if ((state.exV || 1) < 2) { const have = new Set(state.ex.map(e => e.id)); DEF_EX().forEach(e => { if (!have.has(e.id)) state.ex.push(e); }); state.exV = 2; }
 if (!state.foods.length) state.foods = DEF_FOODS();
 if (!state.log || typeof state.log !== "object") state.log = {};
 if (!state.goals) state.goals = {kcal:0, p:0, c:0, f:0};
@@ -906,7 +923,7 @@ function render(){
 }
 function hero(o){
   return '<section class="hero'+(o.cls?' '+o.cls:'')+'"'+(o.style?' style="'+o.style+'"':'')+'><div class="hero-top">'+(o.left||'<div class="eyebrow">'+o.eyebrow+'</div>')+'<div class="hnav">'+(o.nav||'')+'</div></div>'
-    +'<div class="hero-main"><div class="tt">'+(o.left?'<div class="eyebrow">'+o.eyebrow+'</div>':'')+'<h1 class="hday">'+o.title+'</h1>'+(o.sub?'<div class="hsub">'+o.sub+'</div>':'')+'</div>'+(o.right||'')+'</div>'+(o.after||'')+'</section>';
+    +'<div class="hero-main"><div class="tt">'+(o.left?'<div class="eyebrow">'+o.eyebrow+'</div>':'')+'<h1 class="hday'+(o.long?' long':'')+'">'+o.title+'</h1>'+(o.sub?'<div class="hsub">'+o.sub+'</div>':'')+'</div>'+(o.right||'')+'</div>'+(o.after||'')+'</section>';
 }
 const ringHTML = (pct, inner, label, full, from, over) => '<div class="ring'+(full?' full':'')+(/<b>/.test(inner)?' kc':'')+'" style="--pct:'+(from===undefined?pct:from)+(over?';--hero-gold:#E5788C':'')+'" data-pct="'+pct+'" role="img" aria-label="'+label+'"><span>'+inner+'</span></div>';
 function animateRing(){ const ring = $view.querySelector(".ring[data-pct]"); if (ring) requestAnimationFrame(() => requestAnimationFrame(() => ring.style.setProperty("--pct", ring.dataset.pct))); }
@@ -966,7 +983,7 @@ function renderGym(){
   if (!rs.length) h += '<div class="empty"><b>Crea tu primera rutina</b>Por ejemplo «Empuje», «Tirón» y «Pierna», con sus ejercicios, series y descansos.</div>';
   else h += '<div class="list">'+rs.map(r => {
     const lw = last.find(w => w.routine === r.id);
-    return '<div class="rtn" style="--c:'+r.color+'"><span class="ic">'+I_PESA+'</span><button type="button" class="tx" data-er="'+r.id+'"><b>'+esc(r.name)+'</b><span>'+r.items.length+' ejercicios · '+(lw ? 'última vez '+(lw.date===td?'hoy':shortDate(lw.date)) : 'sin hacer todavía')+'</span><span class="tags">'+[...new Set(r.items.map(x => exOf(x.ex).group))].map(g => '<i>'+g+'</i>').join("")+'</span></button><button type="button" class="go" data-start="'+r.id+'">'+PLAY+'Empezar</button></div>';
+    return '<div class="rtn" style="--c:'+r.color+'"><button type="button" class="tx" data-er="'+r.id+'"><b>'+esc(r.name)+'</b><span>'+r.items.length+' ejercicios · '+(lw ? 'última vez '+(lw.date===td?'hoy':shortDate(lw.date)) : 'sin hacer todavía')+'</span><span class="tags">'+[...new Set(r.items.map(x => exOf(x.ex).group))].map(g => '<i>'+g+'</i>').join("")+'</span></button><button type="button" class="go round" data-start="'+r.id+'" aria-label="Empezar '+esc(r.name)+'">'+PLAY+'</button></div>';
   }).join("")+'</div>';
   h += '<div class="row" style="margin-top:10px"><button class="btn" type="button" id="free">Entreno libre</button><button class="btn" type="button" id="act">Otra actividad</button></div><p class="hint" style="margin-top:8px">Correr fuera, yoga, una clase… también cuentan para tu objetivo semanal.</p>';
   h += '<div class="section-t"><span>Últimos entrenos</span><small>'+state.workouts.length+' en total</small></div>';
@@ -1005,7 +1022,7 @@ function renderWorkout(){
     style:'--hero-gold:#D2B67E',
     eyebrow:'Entrenando · '+shortDate(a.date),
     nav:'<button class="pill" type="button" id="finish">Terminar</button>',
-    title:esc(a.rname),
+    title:esc(a.rname), long:(a.rname||"").length > 18,
     sub:'<span class="elapsed" id="elapsed">'+clock((Date.now()-a.start)/1000)+'</span> · <b>'+sets+'</b> de '+total+' series',
     right:ringHTML(pct, pct+'<small>%</small>', pct+' % de las series hechas', pct===100, heroPct.day==="w"+a.id?heroPct.v:0),
     after:'<div class="wprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Progreso del entreno"><i style="width:'+pct+'%"></i></div>'
@@ -1206,12 +1223,13 @@ function openRoutine(r){
   const draw = () => {
     $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate>'
       +'<div class="grab"></div><h2 id="sT">'+(editing?'Editar rutina':'Nueva rutina')+'</h2>'
-      +'<div class="field"><label for="rName">Nombre</label><input type="text" id="rName" maxlength="30" autocomplete="off" placeholder="Empuje, Pierna, Torso…" value="'+esc(f.name)+'"></div>'
+      +'<div class="field"><label for="rName">Nombre</label><input type="text" id="rName" maxlength="60" autocomplete="off" placeholder="Empuje, Pierna, Torso…" value="'+esc(f.name)+'"></div>'
       +'<div class="field"><span class="lbl">Color</span><div class="palette">'+COLORS.map(c => '<button type="button" style="--cat:'+c+'" data-col="'+c+'" aria-pressed="'+(c===f.color)+'" aria-label="Color"></button>').join("")+'</div></div>'
-      +'<div class="field"><span class="lbl">Ejercicios</span>'+(f.items.length ? '<div class="panel" style="padding:10px 12px">'+f.items.map((x,i) => { const e = exOf(x.ex); return '<div class="eitem"><span class="n">'+esc(e.name)+'<small>'+e.group+'</small></span>'
-          +(e.type==="cardio" ? '<span><span class="mini-lbl">Objetivo</span><input type="text" data-reps="'+i+'" value="'+esc(x.reps||"")+'" placeholder="20 min" aria-label="Objetivo" style="width:78px"></span>'
+      +'<div class="field"><span class="lbl">Ejercicios</span>'+(f.items.length ? '<div class="panel" style="padding:10px 12px">'+f.items.map((x,i) => { const e = exOf(x.ex); return '<div class="eitem"><div class="etop"><span class="n">'+esc(e.name)+'<small>'+e.group+'</small></span>'
+          +'<button type="button" class="mv" data-up="'+i+'"'+(i===0?' disabled':'')+' aria-label="Subir">'+AU+'</button><button type="button" class="mv" data-rm="'+i+'" aria-label="Quitar">×</button></div><div class="eflds'+(e.type==="cardio"?' one':'')+'">'
+          +(e.type==="cardio" ? '<span><span class="mini-lbl">Objetivo</span><input type="text" data-reps="'+i+'" value="'+esc(x.reps||"")+'" placeholder="20 min" aria-label="Objetivo"></span>'
             : '<span><span class="mini-lbl">Series</span><input type="number" min="1" max="10" data-sets="'+i+'" value="'+x.sets+'" aria-label="Series"></span><span><span class="mini-lbl">'+(e.type==="tiempo"?'Seg':'Reps')+'</span><input type="text" data-reps="'+i+'" value="'+esc(x.reps||"")+'" placeholder="8-10" aria-label="Repeticiones"></span><span><span class="mini-lbl">Desc.</span><select data-rest="'+i+'" aria-label="Descanso">'+[30,45,60,90,120,150,180,240].map(v => '<option value="'+v+'"'+(v===x.rest?' selected':'')+'>'+clock(v)+'</option>').join("")+'</select></span>')
-          +'<button type="button" class="mv" data-up="'+i+'"'+(i===0?' disabled':'')+' aria-label="Subir">'+AU+'</button><button type="button" class="mv" data-rm="'+i+'" aria-label="Quitar">×</button></div>'; }).join("")+'</div>' : '<p class="hint" style="margin:0">Todavía no has añadido ejercicios.</p>')
+          +'</div></div>'; }).join("")+'</div>' : '<p class="hint" style="margin:0">Todavía no has añadido ejercicios.</p>')
       +'<button class="linkbtn" type="button" id="addEx" style="align-self:flex-start">+ Añadir ejercicio</button></div>'
       +'<div class="actions">'+(editing?'<button class="btn danger" type="button" id="del">Archivar o borrar</button>':'')+'<span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>'
       +(confirmDel ? '<div class="confirm"><b>Archivar</b> la quita de la lista pero conserva tus entrenos y récords (útil cuando cambias de rutina cada mes). <b>Borrar</b> la elimina; tus entrenos pasados se mantienen igualmente.<div class="row"><button class="btn" type="button" id="arch">Archivar</button><button class="btn danger solid" type="button" id="kill">Borrar</button><button class="btn" type="button" id="no">Cancelar</button></div></div>' : '')
@@ -1247,7 +1265,8 @@ function openRoutine(r){
 function openPicker(onPick, onBack){
   let q = "", g = "";
   const draw = () => {
-    const list = state.ex.filter(e => (!g || e.group === g) && (!q || norm(e.name).includes(norm(q)))).sort((a,b) => a.name.localeCompare(b.name,"es"));
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    const list = state.ex.filter(e => { if (g && e.group !== g) return false; const hay = norm(e.name+" "+(EX_KW[e.id]||"")+" "+e.group); return words.every(w => hay.includes(w)); }).sort((a,b) => a.name.localeCompare(b.name,"es"));
     const body = list.length ? list.map(e => { const l = lastOf(e.id); return '<button type="button" class="fl" data-pick="'+e.id+'"><span class="n"><b>'+esc(e.name)+'</b><small>'+e.group+(l?' · última vez '+shortDate(l.w.date):'')+'</small></span><span class="grp">'+(e.type==="cardio"?"Cardio":e.type==="tiempo"?"Tiempo":"Fuerza")+'</span></button>'; }).join("")
       : '<p class="hint">No hay ejercicios con ese nombre.</p>';
     document.getElementById("plist").innerHTML = body;
@@ -1269,7 +1288,7 @@ function openPicker(onPick, onBack){
 function openNewExercise(name, onDone, onBack){
   let type = "fuerza";
   $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Nuevo ejercicio</h2>'
-    +'<div class="field"><label for="eName">Nombre</label><input type="text" id="eName" maxlength="40" autocomplete="off" value="'+esc(name||"")+'" placeholder="Press Arnold"></div>'
+    +'<div class="field"><label for="eName">Nombre</label><input type="text" id="eName" maxlength="70" autocomplete="off" value="'+esc(name||"")+'" placeholder="Press Arnold"></div>'
     +'<div class="field"><label for="eGroup">Grupo</label><select id="eGroup">'+GROUPS.map(g => '<option>'+g+'</option>').join("")+'</select></div>'
     +'<div class="field"><span class="lbl">Se mide en</span><div class="seg" role="radiogroup" aria-label="Tipo"><input type="radio" name="eT" id="eT1" value="fuerza" checked><label for="eT1">Kg y reps</label><input type="radio" name="eT" id="eT2" value="tiempo"><label for="eT2">Segundos</label><input type="radio" name="eT" id="eT3" value="cardio"><label for="eT3">Cardio</label></div></div>'
     +'<div class="actions"><span class="grow"></span><button class="btn" type="button" id="eBack">Volver</button><button class="btn primary" type="submit">Crear</button></div></form></div>';
