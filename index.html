@@ -874,6 +874,12 @@ function bestE1(exId, exceptId){
   return best;
 }
 function lastOf(exId, exceptId){ const h = history(exId, exceptId); return h.length ? h[h.length-1] : null; }
+/* Lo último de este ejercicio dentro de la misma rutina; si nunca se hizo en ella, lo último en cualquier sitio */
+function lastIn(exId, routineId, exceptId){
+  const h = history(exId, exceptId);
+  if (routineId) { const own = h.filter(x => x.w.routine === routineId); if (own.length) return Object.assign({same:true}, own[own.length-1]); }
+  return h.length ? Object.assign({same:!routineId}, h[h.length-1]) : null;
+}
 const setTxt = (x, type) => type === "cardio" ? (x.min||0)+" min"+(x.km?" · "+n1(x.km)+" km":"") : type === "tiempo" ? (x.s||0)+" s" : (x.w ? n1(x.w)+"×" : "")+(x.r||0)+(x.w ? "" : " reps");
 const volume = w => w.items.reduce((s,i) => s + doneSets(i).reduce((a,x) => a + (x.w||0)*(x.r||0), 0), 0);
 const weekDays = w => new Set(state.workouts.filter(x => x.date >= w && x.date <= addDays(w,6)).map(x => x.date)).size;
@@ -890,7 +896,7 @@ function suggestion(it){
   if (it.type !== "fuerza" || it.sugDone) return null;
   const m = String(it.target||"").match(/(\d+)\s*[-–]\s*(\d+)/), top = m ? +m[2] : parseInt(it.target);
   if (!top) return null;
-  const prev = lastOf(it.ex); if (!prev) return null;
+  const prev = lastIn(it.ex, state.active && state.active.routine); if (!prev) return null;
   const ds = doneSets(prev.it); if (!ds.length) return null;
   const w = Math.max(...ds.map(x => x.w||0)); if (!w) return null;
   const work = ds.filter(x => x.w === w); if (!work.every(x => x.r >= top)) return null;
@@ -1012,7 +1018,7 @@ function newSets(e, n, prev){
 function startWorkout(r){
   const t = Date.now();
   state.active = {id:uid(), date:today(), start:t, routine:r ? r.id : null, rname:r ? r.name : "Entreno libre", color:r ? r.color : COLORS[0],
-    items:(r ? r.items : []).map(x => { const e = exOf(x.ex); return {ex:e.id, name:e.name, type:e.type, rest:x.rest||state.restDefault, target:x.reps, sets:newSets(e, x.sets, lastOf(e.id))}; }), rest:null};
+    items:(r ? r.items : []).map(x => { const e = exOf(x.ex); return {ex:e.id, name:e.name, type:e.type, rest:x.rest||state.restDefault, target:x.reps, sets:newSets(e, x.sets, lastIn(e.id, r && r.id))}; }), rest:null};
   save(); go("gym"); toast(r ? "¡A entrenar! "+r.name : "Entreno libre: añade tus ejercicios");
 }
 function renderWorkout(){
@@ -1031,8 +1037,8 @@ function renderWorkout(){
   const isNx = (ii, si) => nx && nx[0] === ii && nx[1] === si;
   if (!a.items.length) h += '<div class="empty" style="margin-top:16px"><b>Añade tu primer ejercicio</b>Pulsa el botón de abajo para elegirlo de la lista.</div>';
   a.items.forEach((it, ii) => {
-    const prev = lastOf(it.ex), best = bestE1(it.ex);
-    const prevTxt = prev ? 'Anterior ('+shortDate(prev.w.date)+'): '+doneSets(prev.it).map(x => setTxt(x, it.type)).join(" · ") : 'Primera vez con este ejercicio';
+    const prev = lastIn(it.ex, a.routine), best = bestE1(it.ex);
+    const prevTxt = prev ? 'Anterior ('+shortDate(prev.w.date)+(a.routine && !prev.same ? ', en «'+(prev.w.rname||'otro entreno')+'»' : '')+'): '+doneSets(prev.it).map(x => setTxt(x, it.type)).join(" · ") : 'Primera vez con este ejercicio';
     const sg = suggestion(it);
     h += '<div class="exc'+(nx && nx[0]===ii ? ' cur' : '')+'" data-ii="'+ii+'"><div class="exc-h"><div class="n"><b>'+esc(it.name)+'</b><small>'+(it.target?'Objetivo: '+esc(it.target)+(it.type==="fuerza"?' reps':'')+' · ':'')+(it.rest?'descanso '+clock(it.rest):'')+'</small><small>'+esc(prevTxt)+'</small></div><button type="button" class="more" data-more="'+ii+'" aria-label="Opciones de '+esc(it.name)+'">'+DOTS+'</button></div>'
       +(exOf(it.ex).note ? '<div class="enote">'+PIN+'<span>'+esc(exOf(it.ex).note)+'</span></div>' : '')
@@ -1092,7 +1098,7 @@ function renderWorkout(){
   $view.querySelectorAll("[data-rmset]").forEach(b => b.addEventListener("click", () => { a.items[+b.dataset.rmset].sets.pop(); save(); render(); }));
   $view.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => openExMenu(+b.dataset.more)));
   $view.querySelectorAll("[data-apply]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.apply], sg = suggestion(it); if (!sg) return; it.sets.forEach(x => { if (!x.done) { x.pw = sg.to; if (x.w === undefined || x.w === sg.from) delete x.w; } }); it.sugDone = true; save(); render(); buzz(15); toast("Peso actualizado a "+n1(sg.to)+" kg. ¡A por ello!"); }));
-  on("addEx", () => openPicker(e => { a.items.push({ex:e.id, name:e.name, type:e.type, rest:e.type==="cardio"?0:state.restDefault, target:"", sets:newSets(e, e.type==="cardio"?1:3, lastOf(e.id))}); save(); render(); setTimeout(() => { const c = $view.querySelectorAll(".exc"); if (c.length) c[c.length-1].scrollIntoView({behavior:"smooth", block:"center"}); }, 50); }, () => {}));
+  on("addEx", () => openPicker(e => { a.items.push({ex:e.id, name:e.name, type:e.type, rest:e.type==="cardio"?0:state.restDefault, target:"", sets:newSets(e, e.type==="cardio"?1:3, lastIn(e.id, a.routine))}); save(); render(); setTimeout(() => { const c = $view.querySelectorAll(".exc"); if (c.length) c[c.length-1].scrollIntoView({behavior:"smooth", block:"center"}); }, 50); }, () => {}));
   on("finish", openFinish); on("finish2", openFinish);
   on("discard", () => {
     $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">¿Descartar el entreno?</h2><p class="hint" style="margin:0 0 14px">Se perderán las series de este entreno. Tu historial no se toca.</p><div class="actions"><span class="grow"></span><button class="btn" type="button" id="no">Seguir entrenando</button><button class="btn danger solid" type="button" id="yes">Descartar</button></div></div></div>';
@@ -1114,7 +1120,7 @@ function openExMenu(ii){
   on("up", () => { a.items.splice(ii-1, 0, a.items.splice(ii,1)[0]); save(); closeSheet(); render(); });
   on("down", () => { a.items.splice(ii+1, 0, a.items.splice(ii,1)[0]); save(); closeSheet(); render(); });
   on("rm", () => { a.items.splice(ii,1); save(); closeSheet(); render(); });
-  on("swap", () => openPicker(e => { a.items[ii] = {ex:e.id, name:e.name, type:e.type, rest:it.rest, target:it.target, sets:newSets(e, it.sets.length, lastOf(e.id))}; save(); render(); }, () => render()));
+  on("swap", () => openPicker(e => { a.items[ii] = {ex:e.id, name:e.name, type:e.type, rest:it.rest, target:it.target, sets:newSets(e, it.sets.length, lastIn(e.id, a.routine))}; save(); render(); }, () => render()));
 }
 
 /* Temporizador de descanso */
