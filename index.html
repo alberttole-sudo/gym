@@ -633,6 +633,27 @@ body.resting .toast{bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-botto
 @media (max-width:380px){.hday{font-size:36px}.tiles b,.big3 b{font-size:26px}.cd{font-size:12px}}
 
 .hero .hday.long{font-size:26px;line-height:1.12}
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bstats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.bstats div:first-child{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bstats small{display:block;font-family:var(--f-ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.75}
+.bstats b{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bstats b span{font-family:var(--f-ui);font-size:11px;margin-left:2px;opacity:.7}
+.bstats em{display:block;font-style:normal;font-family:var(--f-ui);font-size:11px;opacity:.7}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rchips button{font-family:var(--f-ui);font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 11px;min-height:32px}
+.rchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bhist .bh-h{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-ui);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.bhist .bh-h small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px}
+.bh{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;text-align:left;color:var(--ink)}
+.bh:first-of-type{border-top:0}
+.bh .d{font-family:var(--f-ui);font-weight:600;font-size:13.5px;line-height:1.15}
+.bh .d small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.bh .k{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.bh .dl{font-family:var(--f-ui);font-weight:700;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bh .dl small{display:block;font-weight:400;font-size:11px}
+.bh .dl.down{color:var(--ok)}
+.bh .dl.up{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -704,6 +725,9 @@ const NF = new Intl.NumberFormat("es-ES",{maximumFractionDigits:1});
 const NF0 = new Intl.NumberFormat("es-ES",{maximumFractionDigits:0});
 const n1 = v => NF.format(Math.round((v||0)*10)/10);
 const n0 = v => NF0.format(Math.round(v||0));
+const NF2 = new Intl.NumberFormat("es-ES",{minimumFractionDigits:1, maximumFractionDigits:2});
+const kgf = v => NF2.format(Math.round((v||0)*100)/100);
+const kgd = v => (v>0?"+":v<0?"−":"±")+NF2.format(Math.abs(Math.round(v*100)/100));
 const num = v => { const x = parseFloat(String(v).replace(",",".")); return isFinite(x) ? x : 0; };
 const dur = ms => { const m = Math.round(ms/60000); return m >= 60 ? Math.floor(m/60)+" h "+pad(m%60)+" min" : m+" min"; };
 const clock = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60)+":"+pad(s%60); };
@@ -1314,16 +1338,17 @@ function niceMax(v){ if (v <= 0) return 10; const p = Math.pow(10, Math.floor(Ma
 function lineChart(pts, opt){
   if (pts.length < 2) return '<p class="hint" style="margin:0">Necesitas al menos dos registros para ver la gráfica.</p>';
   const W = 340, H = 170, L = 38, R = 10, T = 14, B = 22, ys = pts.map(p => p.y);
-  let lo = Math.min(...ys), hi = Math.max(...ys); const pad_ = Math.max((hi-lo)*.15, opt && opt.minPad || 1); lo = Math.max(0, lo - pad_); hi = hi + pad_;
+  let lo = Math.min(...ys), hi = Math.max(...ys); const pad_ = Math.max((hi-lo)*.15, opt && opt.minPad != null ? opt.minPad : 1); lo = Math.max(0, lo - pad_); hi = hi + pad_;
   const step = niceMax((hi-lo)/3); lo = Math.floor(lo/step)*step; hi = Math.ceil(hi/step)*step;
   const x = i => L + (W-L-R) * (pts.length === 1 ? .5 : i/(pts.length-1)), y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo || 1));
   let s = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opt && opt.label || "Gráfica")+'">';
-  for (let v = lo; v <= hi + 1e-9; v += step) s += '<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+3.5)+'" text-anchor="end">'+n0(v)+'</text>';
+  const ax = v => step >= 1 ? n0(v) : new Intl.NumberFormat("es-ES",{maximumFractionDigits: step >= .1 ? 1 : 2}).format(v), vf = (opt && opt.fmt) || n1;
+  for (let v = lo; v <= hi + 1e-9; v += step) s += '<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+3.5)+'" text-anchor="end">'+ax(v)+'</text>';
   const d = pts.map((p,i) => (i?'L':'M')+x(i).toFixed(1)+' '+y(p.y).toFixed(1)).join(" ");
   s += '<path class="ar" d="'+d+' L'+x(pts.length-1).toFixed(1)+' '+(H-B)+' L'+x(0).toFixed(1)+' '+(H-B)+' Z"/><path class="ln" d="'+d+'"/>';
-  pts.forEach((p,i) => { if (pts.length <= 24 || i === pts.length-1) s += '<circle class="pt'+(i===pts.length-1?' last':'')+'" cx="'+x(i)+'" cy="'+y(p.y)+'" r="3.5"><title>'+shortDate(p.x)+': '+n1(p.y)+'</title></circle>'; });
+  pts.forEach((p,i) => { if (pts.length <= 24 || i === pts.length-1) s += '<circle class="pt'+(i===pts.length-1?' last':'')+'" cx="'+x(i)+'" cy="'+y(p.y)+'" r="3.5"><title>'+shortDate(p.x)+': '+vf(p.y)+'</title></circle>'; });
   s += '<text x="'+L+'" y="'+(H-5)+'">'+shortDate(pts[0].x)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">'+shortDate(pts[pts.length-1].x)+'</text>';
-  const lp = pts[pts.length-1]; s += '<text class="val" x="'+Math.min(x(pts.length-1), W-R-4)+'" y="'+(y(lp.y)-9)+'" text-anchor="end">'+n1(lp.y)+'</text>';
+  const lp = pts[pts.length-1]; s += '<text class="val" x="'+Math.min(x(pts.length-1), W-R-4)+'" y="'+(y(lp.y)-9)+'" text-anchor="end">'+vf(lp.y)+'</text>';
   return s+'</svg>';
 }
 
@@ -1345,7 +1370,7 @@ function renderProgress(){
     title:'Progreso',
     sub:'<b>'+state.workouts.length+'</b> entreno'+(state.workouts.length===1?'':'s')+' · <b>'+prs.length+'</b> récord'+(prs.length===1?'':'s')+(bLast?' · '+n1(bLast.kg)+' kg':''),
     right: prs.length ? '<div class="pstar"><small>Último récord</small><b>'+n1(prs[0].x.w)+'<span>kg × '+prs[0].x.r+'</span></b><em>'+esc(prs[0].i.name)+' · '+shortDate(prs[0].w.date)+'</em></div>'
-      : bLast ? '<div class="pstar"><small>Peso actual</small><b>'+n1(bLast.kg)+'<span>kg</span></b><em>'+shortDate(bLast.date)+'</em></div>'
+      : bLast ? '<div class="pstar"><small>Peso actual</small><b>'+kgf(bLast.kg)+'<span>kg</span></b><em>'+shortDate(bLast.date)+'</em></div>'
       : '<div class="statc"><b>'+state.workouts.filter(w => w.date >= addDays(td,-27)).length+'</b><small>Entrenos<br>4 semanas</small></div>'
   });
   h += exampleBanner();
@@ -1365,8 +1390,24 @@ function renderProgress(){
     + '</div><p class="hint" style="margin-top:10px">Cuenta las series hechas de cada grupo muscular. Te ayuda a ver si algún músculo se queda atrás.</p></div>';
   /* peso corporal */
   h += '<div class="section-t"><span>Peso corporal</span><button class="linkbtn" type="button" id="addKg" style="padding:0;letter-spacing:0;text-transform:none">+ Apuntar peso</button></div>';
-  h += body.length ? '<div class="panel" style="--c:var(--gold)">'+(bLast && bPrev && bPrev !== bLast ? '<p class="hint" style="margin:0 0 8px">'+(bLast.kg-bPrev.kg>0?'▲ ':'▼ ')+n1(Math.abs(bLast.kg-bPrev.kg))+' kg desde el '+shortDate(bPrev.date)+'</p>' : '')+lineChart(body.slice(-30).map(b => ({x:b.date, y:b.kg})), {label:"Evolución del peso corporal", minPad:.5})+'</div>'
-    : '<div class="empty"><b>Sin registros</b>Apunta tu peso de vez en cuando para ver tu evolución.</div>';
+  if (body.length) {
+    const first = body[0], since = d => body.filter(b => b.date >= d), at = d => { const b = body.filter(x => x.date <= d).pop(); return b || null; };
+    const ago30 = at(addDays(td,-30)) || (body.length > 1 ? first : null), ago7 = at(addDays(td,-7));
+    const tile = (lab, v, sub) => '<div><small>'+lab+'</small><b>'+v+'<span>kg</span></b>'+(sub?'<em>'+sub+'</em>':'')+'</div>';
+    h += '<div class="bstats">'+tile("Actual", kgf(bLast.kg), shortDate(bLast.date))
+      + tile("30 días", ago30 && ago30 !== bLast ? kgd(bLast.kg-ago30.kg) : "—", ago30 && ago30 !== bLast ? "desde el "+shortDate(ago30.date) : "")
+      + tile("Total", body.length > 1 ? kgd(bLast.kg-first.kg) : "—", body.length > 1 ? "desde el "+shortDate(first.date) : "")+'</div>';
+    const RANGES = [["1m","1 mes",30],["3m","3 meses",91],["6m","6 meses",182],["all","Todo",0]], rg = RANGES.find(r => r[0] === bodyRange) || RANGES[1];
+    const pts = rg[2] ? body.filter(b => b.date >= addDays(td,-rg[2])) : body;
+    h += '<div class="panel" style="--c:var(--gold);margin-top:8px"><div class="rchips">'+RANGES.map(r => '<button type="button" data-br="'+r[0]+'" aria-pressed="'+(r===rg)+'">'+r[1]+'</button>').join("")+'</div>'
+      + lineChart(pts.map(b => ({x:b.date, y:b.kg})), {label:"Evolución del peso corporal", minPad:.3, fmt:kgf})+'</div>';
+    const rows = body.slice().reverse(), show = showAllBody ? rows : rows.slice(0, 8);
+    h += '<div class="panel bhist" style="margin-top:8px"><div class="bh-h"><span>Historial</span><small>'+body.length+' registro'+(body.length===1?'':'s')+'</small></div>'
+      + show.map(b => { const k = rows.indexOf(b), prev = rows[k+1], dl = prev ? b.kg - prev.kg : null, days = prev ? Math.round((parse(b.date)-parse(prev.date))/864e5) : 0;
+          return '<button type="button" class="bh" data-bd="'+b.date+'"><span class="d">'+shortDate(b.date)+'<small>'+DIAS[parse(b.date).getDay()].slice(0,3)+'</small></span><span class="k">'+kgf(b.kg)+' kg</span><span class="dl'+(dl>0?' up':dl<0?' down':'')+'">'+(dl===null?'—':(dl>0?'▲ ':dl<0?'▼ ':'= ')+NF2.format(Math.abs(Math.round(dl*100)/100))+'<small>en '+days+' día'+(days===1?'':'s')+'</small>')+'</span></button>'; }).join("")
+      + (rows.length > 8 ? '<button type="button" class="linkbtn" id="bMore" style="margin-top:6px">'+(showAllBody?'Ver menos':'Ver los '+rows.length)+'</button>' : '')
+      + '<p class="hint" style="margin:8px 0 0">Toca un registro para corregirlo o borrarlo.</p></div>';
+  } else h += '<div class="empty"><b>Sin registros</b>Apunta tu peso de vez en cuando para ver tu evolución.</div>';
   /* récords */
   h += '<div class="section-t"><span>Récords recientes</span></div>';
   h += prs.length ? '<div class="panel exlist">'+prs.slice(0,6).map(p => '<button type="button" class="exr" data-ex="'+p.i.ex+'"><span class="n"><b>'+esc(p.i.name)+'</b><small>'+shortDate(p.w.date)+' · '+n1(p.x.w)+' kg × '+p.x.r+'</small></span><span class="v">'+n1(e1rm(p.x.w,p.x.r))+'<small>kg 1RM</small></span></button>').join("")+'</div>'
@@ -1382,24 +1423,29 @@ function renderProgress(){
   on("vPrev", () => { volWeek = addDays(volWeek,-7); render(); });
   on("vNext", () => { if (volWeek < monday(today())) { volWeek = addDays(volWeek,7); render(); } });
   on("pNext", () => { progMonth = addMonths(progMonth,1); render(); });
-  on("addKg", openBody);
+  on("addKg", () => openBody());
+  document.querySelectorAll("[data-br]").forEach(b => b.addEventListener("click", () => { bodyRange = b.dataset.br; render(); }));
+  document.querySelectorAll("[data-bd]").forEach(b => b.addEventListener("click", () => openBody(b.dataset.bd)));
+  on("bMore", () => { showAllBody = !showAllBody; render(); });
   $view.querySelectorAll("[data-ex]").forEach(b => b.addEventListener("click", () => { exDetail = b.dataset.ex; go("ejercicio"); }));
 }
-function openBody(){
-  const last = state.body.slice().sort((a,b) => a.date.localeCompare(b.date)).pop();
-  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Apuntar peso</h2>'
-    +'<label class="amt" for="kg"><input id="kg" inputmode="decimal" autocomplete="off" placeholder="'+(last?n1(last.kg):"75")+'" aria-label="Peso en kilos"><span>kg</span></label>'
-    +'<div class="field"><label for="kgd">Fecha</label><input type="date" id="kgd" value="'+today()+'" max="'+today()+'"></div>'
-    +'<p class="hint" style="margin:-4px 0 12px">Para comparar mejor, pésate siempre en condiciones parecidas, por ejemplo por la mañana.</p>'
-    +'<div class="actions"><span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div></form></div>';
+let bodyRange = "3m", showAllBody = false;
+function openBody(editDate){
+  const last = state.body.slice().sort((a,b) => a.date.localeCompare(b.date)).pop(), ed = editDate ? state.body.find(b => b.date === editDate) : null;
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">'+(ed?'Corregir peso':'Apuntar peso')+'</h2>'
+    +'<label class="amt" for="kg"><input id="kg" inputmode="decimal" autocomplete="off" value="'+(ed?kgf(ed.kg):'')+'" placeholder="'+(last?kgf(last.kg):"75,0")+'" aria-label="Peso en kilos"><span>kg</span></label>'
+    +'<div class="field"><label for="kgd">Fecha</label><input type="date" id="kgd" value="'+(ed?ed.date:today())+'" max="'+today()+'"></div>'
+    +'<p class="hint" style="margin:-4px 0 12px">Admite hasta dos decimales (por ejemplo 78,35). Para comparar mejor, pésate siempre en condiciones parecidas, por ejemplo por la mañana.</p>'
+    +'<div class="actions">'+(ed?'<button class="btn danger" type="button" id="kgDel">Borrar</button>':'')+'<span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div></form></div>';
   setTimeout(() => document.getElementById("kg").focus(), 60);
   document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
   on("cancel", closeSheet);
+  on("kgDel", () => { const i = state.body.indexOf(ed); state.body.splice(i,1); save(); closeSheet(); render(); toast("Registro borrado", () => { state.body.push(ed); save(); render(); }); });
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
     const kg = num(document.getElementById("kg").value), d = document.getElementById("kgd").value || today();
     if (!(kg > 20 && kg < 400)) { toast("Escribe un peso válido en kg"); return; }
-    state.body = state.body.filter(b => b.date !== d); state.body.push({date:d, kg:Math.round(kg*10)/10}); save(); closeSheet(); render(); toast("Peso guardado: "+n1(kg)+" kg");
+    state.body = state.body.filter(b => b.date !== d && !(ed && b.date === ed.date)); state.body.push({date:d, kg:Math.round(kg*100)/100}); save(); closeSheet(); render(); toast("Peso guardado: "+kgf(kg)+" kg");
   });
 }
 
