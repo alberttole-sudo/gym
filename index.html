@@ -654,6 +654,53 @@ body.resting .toast{bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-botto
 .bh .dl small{display:block;font-weight:400;font-size:11px}
 .bh .dl.down{color:var(--ok)}
 .bh .dl.up{color:var(--warn)}
+.alts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.alts .al-l{font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.alts button{font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 11px;min-height:34px}
+.alts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ealts{margin-top:8px}
+.ealt-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ach{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-ui);font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 4px 3px 10px}
+.ach button{border:0;background:none;color:var(--muted);font-size:17px;width:26px;height:26px;padding:0}
+.aadd{font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--accent);background:none;border:1px dashed var(--line);border-radius:99px;padding:5px 11px;min-height:32px}
+.dtog{display:flex;gap:6px;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.dtog button{flex:1;font-family:var(--f-ui);font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:9px;padding:9px 4px;min-height:38px}
+.dtog button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.planb{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.planb span{flex:1}
+.planb b{display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.planb .btn{flex:none}
+.fi.plan{border-top-style:dashed;opacity:.92}
+.fi.plan .n b{font-style:italic}
+.padd{flex:none;font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:99px;padding:6px 12px;min-height:34px}
+.qps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qps button{font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 11px;min-height:34px}
+.qps button small{color:var(--muted);font-weight:500}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:34px}
+.mchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ing .u{flex:none;font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:-4px}
+.ping .n{flex:1 1 auto;min-width:0}
+.ping input{flex:none;width:72px!important;max-width:72px}
+.wplan{margin-top:12px}
+.wrow{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:7px 4px;border-radius:9px;color:var(--ink)}
+.wrow.sel{background:var(--accent-soft)}
+.wrow .d{font-family:var(--f-ui);font-weight:700;font-size:13px;text-align:left}
+.wrow .d i{font-style:normal;color:var(--gold);margin-left:4px;font-size:10px}
+.wrow .bar{position:relative;height:10px;border-radius:99px;background:var(--line);overflow:visible}
+.wrow .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--muted)}
+.wrow .bar.ok i{background:var(--ok)}.wrow .bar.over i{background:var(--warn)}.wrow .bar.under i{background:var(--gold)}
+.wrow .bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:2px}
+.wrow .k{font-family:var(--f-ui);font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.trn{font-family:var(--f-ui);font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:5px 11px}
+.trn.on{color:var(--gold);border-color:var(--gold)}
+.ptot{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptot b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1}
+.ptot span{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.ptot em{margin-left:auto;font-style:normal;font-family:var(--f-ui);font-size:13px;font-weight:700}
+.ptot em.ok{color:var(--ok)}.ptot em.over{color:var(--warn)}.ptot em.under{color:var(--gold)}
+.mac.under .meter i{opacity:.7}
+.fi .px{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:0;font-size:17px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -777,7 +824,7 @@ const DEF_FOODS = () => [
   F("Hidratos","Arroz integral (crudo)",350,7.5,73,2.7), F("Hidratos","Pasta (cruda)",355,12.5,71,1.5),
   F("Hidratos","Pasta (cocida)",158,5.8,31,0.9,"plato",220), F("Hidratos","Pan blanco",265,9,49,3.2,"rebanada",30),
   F("Hidratos","Pan integral",250,10,42,3.5,"rebanada",30), F("Hidratos","Pan de molde",265,8,47,4,"rebanada",25),
-  F("Hidratos","Copos de avena",370,13,60,7,"ración",40), F("Hidratos","Patata (cocida)",86,1.7,20,0.1,"unidad",170),
+  F("Hidratos","Copos de avena",370,13,60,7,"ración",40), F("Hidratos","Cereales (copos de maíz)",380,7,84,0.9,"ración",30), F("Hidratos","Cereales integrales",360,10,72,3,"ración",30), F("Hidratos","Granola",450,10,64,17,"ración",40), F("Otros","Miel",304,0.3,82,0,"cucharadita",7), F("Grasas","Semillas de chía",486,17,42,31,"cucharada",12), F("Hidratos","Patata (cocida)",86,1.7,20,0.1,"unidad",170),
   F("Hidratos","Boniato (asado)",90,2,21,0.2,"unidad",200), F("Hidratos","Quinoa (cruda)",368,14,64,6),
   F("Hidratos","Cuscús (crudo)",376,13,77,0.6), F("Hidratos","Tortitas de arroz",387,8,81,2.8,"unidad",8),
   F("Hidratos","Cereales de desayuno",378,7,84,0.9,"bol",40), F("Hidratos","Tortilla de trigo (wrap)",310,8,52,7,"unidad",40),
@@ -787,7 +834,7 @@ const DEF_FOODS = () => [
   F("Fruta","Plátano",89,1.1,23,0.3,"unidad",120), F("Fruta","Manzana",52,0.3,14,0.2,"unidad",180), F("Fruta","Naranja",47,0.9,12,0.1,"unidad",150),
   F("Fruta","Pera",57,0.4,15,0.1,"unidad",170), F("Fruta","Fresas",32,0.7,7.7,0.3), F("Fruta","Uvas",69,0.7,18,0.2),
   F("Fruta","Kiwi",61,1.1,15,0.5,"unidad",75), F("Fruta","Arándanos",57,0.7,14,0.3), F("Fruta","Piña",50,0.5,13,0.1),
-  F("Fruta","Melón",34,0.8,8,0.2,"tajada",200), F("Fruta","Sandía",30,0.6,7.6,0.2,"tajada",250), F("Fruta","Mango",60,0.8,15,0.4),
+  F("Fruta","Melón",34,0.8,8,0.2,"tajada",200), F("Fruta","Sandía",30,0.6,7.6,0.2,"tajada",250), F("Fruta","Mango",60,0.8,15,0.4), F("Fruta","Frutos rojos congelados",45,1,8,0.3,"puñado",80), F("Fruta","Fruta congelada (mezcla)",55,0.8,13,0.2,"puñado",80),
   F("Fruta","Aguacate",160,2,9,15,"unidad",150),
   F("Verdura","Brócoli",34,2.8,7,0.4), F("Verdura","Espinacas",23,2.9,3.6,0.4), F("Verdura","Lechuga",15,1.4,2.9,0.2),
   F("Verdura","Tomate",18,0.9,3.9,0.2,"unidad",120), F("Verdura","Zanahoria",41,0.9,10,0.2,"unidad",80), F("Verdura","Pepino",15,0.7,3.6,0.1),
@@ -814,6 +861,9 @@ state.v2 = true; state.v3 = true;
 if (!state.ex.length) state.ex = DEF_EX();
 if ((state.exV || 1) < 2) { const have = new Set(state.ex.map(e => e.id)); DEF_EX().forEach(e => { if (!have.has(e.id)) state.ex.push(e); }); state.exV = 2; }
 if (!state.foods.length) state.foods = DEF_FOODS();
+if ((state.foodsV || 1) < 2) { const have = new Set(state.foods.map(f => f.id)); DEF_FOODS().forEach(f => { if (!have.has(f.id)) state.foods.push(f); }); state.foodsV = 2; }
+if (!state.plan || typeof state.plan !== "object") state.plan = {};
+if (!state.planTrain || typeof state.planTrain !== "object") state.planTrain = {};
 if (!state.log || typeof state.log !== "object") state.log = {};
 if (!state.goals) state.goals = {kcal:0, p:0, c:0, f:0};
 if (!state.restDefault) state.restDefault = 90;
@@ -946,7 +996,7 @@ window.addEventListener("hashchange", () => { const v = location.hash.slice(1); 
 document.getElementById("fab").addEventListener("click", () => openAddFood(dietDay, mealNow()));
 function render(){
   document.querySelectorAll(".tab").forEach(b => { if (b.dataset.v === (view === "ejercicio" ? prevView : view)) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
-  document.getElementById("fab").hidden = view !== "dieta";
+  document.getElementById("fab").hidden = view !== "dieta" || dietMode === "plan";
   document.body.classList.add("hero-on");
   ({gym:renderGym, progreso:renderProgress, dieta:renderDiet, ajustes:renderSettings, ejercicio:renderExercise})[view]();
   renderRest();
@@ -1042,7 +1092,7 @@ function newSets(e, n, prev){
 function startWorkout(r){
   const t = Date.now();
   state.active = {id:uid(), date:today(), start:t, routine:r ? r.id : null, rname:r ? r.name : "Entreno libre", color:r ? r.color : COLORS[0],
-    items:(r ? r.items : []).map(x => { const e = exOf(x.ex); return {ex:e.id, name:e.name, type:e.type, rest:x.rest||state.restDefault, target:x.reps, sets:newSets(e, x.sets, lastIn(e.id, r && r.id))}; }), rest:null};
+    items:(r ? r.items : []).map(x => { const e = exOf(x.ex); return {ex:e.id, name:e.name, type:e.type, rest:x.rest||state.restDefault, target:x.reps, opts:(x.alts||[]).length ? [e.id].concat(x.alts.filter(id => state.ex.some(z => z.id === id))) : undefined, sets:newSets(e, x.sets, lastIn(e.id, r && r.id))}; }), rest:null};
   save(); go("gym"); toast(r ? "¡A entrenar! "+r.name : "Entreno libre: añade tus ejercicios");
 }
 function renderWorkout(){
@@ -1065,6 +1115,7 @@ function renderWorkout(){
     const prevTxt = prev ? 'Anterior ('+shortDate(prev.w.date)+(a.routine && !prev.same ? ', en «'+(prev.w.rname||'otro entreno')+'»' : '')+'): '+doneSets(prev.it).map(x => setTxt(x, it.type)).join(" · ") : 'Primera vez con este ejercicio';
     const sg = suggestion(it);
     h += '<div class="exc'+(nx && nx[0]===ii ? ' cur' : '')+'" data-ii="'+ii+'"><div class="exc-h"><div class="n"><b>'+esc(it.name)+'</b><small>'+(it.target?'Objetivo: '+esc(it.target)+(it.type==="fuerza"?' reps':'')+' · ':'')+(it.rest?'descanso '+clock(it.rest):'')+'</small><small>'+esc(prevTxt)+'</small></div><button type="button" class="more" data-more="'+ii+'" aria-label="Opciones de '+esc(it.name)+'">'+DOTS+'</button></div>'
+      +(it.opts && it.opts.length > 1 ? '<div class="alts" role="group" aria-label="Ejercicio o alternativa"><span class="al-l">'+(it.ex !== it.opts[0] ? 'Alternativa' : 'Si está ocupada')+'</span>'+it.opts.map((id,k) => '<button type="button" data-alt="'+ii+':'+id+'" aria-pressed="'+(id===it.ex)+'">'+(k===0?'':'⇄ ')+esc(exOf(id).name)+'</button>').join("")+'</div>' : '')
       +(exOf(it.ex).note ? '<div class="enote">'+PIN+'<span>'+esc(exOf(it.ex).note)+'</span></div>' : '')
       +(sg ? '<div class="sugg2"><span>↑ La última vez llegaste a <b>'+sg.top+' reps</b> con '+n1(sg.from)+' kg. Prueba con <b>'+n1(sg.to)+' kg</b>.</span><button type="button" data-apply="'+ii+'">Aplicar</button></div>' : '');
     if (it.type === "cardio") {
@@ -1120,6 +1171,12 @@ function renderWorkout(){
   }));
   $view.querySelectorAll("[data-addset]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.addset], l = it.sets[it.sets.length-1] || {}; const ns = Object.assign({}, l); ["done","pr"].forEach(k => delete ns[k]); if (it.type === "fuerza") { ns.pw = l.w ?? l.pw ?? ""; ns.pr_ = l.r ?? l.pr_ ?? ""; delete ns.w; delete ns.r; } it.sets.push(ns); save(); render(); }));
   $view.querySelectorAll("[data-rmset]").forEach(b => b.addEventListener("click", () => { a.items[+b.dataset.rmset].sets.pop(); save(); render(); }));
+  $view.querySelectorAll("[data-alt]").forEach(b => b.addEventListener("click", () => {
+    const [ii, id] = b.dataset.alt.split(":"), a = state.active, it = a.items[+ii]; if (!it || it.ex === id) return;
+    if (it.sets.some(x => x.done)) { toast("Ya has hecho series de "+it.name+". Desmárcalas para cambiar de ejercicio"); return; }
+    const e = exOf(id); a.items[+ii] = Object.assign({}, it, {ex:e.id, name:e.name, type:e.type, sets:newSets(e, it.sets.length, lastIn(e.id, a.routine))});
+    save(); render(); buzz && buzz(15); toast(id === it.opts[0] ? "Vuelves a "+e.name : "Cambiado a "+e.name+": con sus propias marcas");
+  }));
   $view.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => openExMenu(+b.dataset.more)));
   $view.querySelectorAll("[data-apply]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.apply], sg = suggestion(it); if (!sg) return; it.sets.forEach(x => { if (!x.done) { x.pw = sg.to; if (x.w === undefined || x.w === sg.from) delete x.w; } }); it.sugDone = true; save(); render(); buzz(15); toast("Peso actualizado a "+n1(sg.to)+" kg. ¡A por ello!"); }));
   on("addEx", () => openPicker(e => { a.items.push({ex:e.id, name:e.name, type:e.type, rest:e.type==="cardio"?0:state.restDefault, target:"", sets:newSets(e, e.type==="cardio"?1:3, lastIn(e.id, a.routine))}); save(); render(); setTimeout(() => { const c = $view.querySelectorAll(".exc"); if (c.length) c[c.length-1].scrollIntoView({behavior:"smooth", block:"center"}); }, 50); }, () => {}));
@@ -1248,7 +1305,7 @@ function openActivity(w){
 /* ---------- editor de rutinas ---------- */
 function openRoutine(r){
   const editing = !!r;
-  const f = editing ? {name:r.name, color:r.color, items:r.items.map(x => Object.assign({}, x))} : {name:"", color:COLORS[liveRoutines().length % COLORS.length], items:[]};
+  const f = editing ? {name:r.name, color:r.color, items:r.items.map(x => Object.assign({}, x, x.alts ? {alts:x.alts.slice()} : {}))} : {name:"", color:COLORS[liveRoutines().length % COLORS.length], items:[]};
   let confirmDel = false;
   const draw = () => {
     $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate>'
@@ -1259,7 +1316,7 @@ function openRoutine(r){
           +'<button type="button" class="mv" data-up="'+i+'"'+(i===0?' disabled':'')+' aria-label="Subir">'+AU+'</button><button type="button" class="mv" data-rm="'+i+'" aria-label="Quitar">×</button></div><div class="eflds'+(e.type==="cardio"?' one':'')+'">'
           +(e.type==="cardio" ? '<span><span class="mini-lbl">Objetivo</span><input type="text" data-reps="'+i+'" value="'+esc(x.reps||"")+'" placeholder="20 min" aria-label="Objetivo"></span>'
             : '<span><span class="mini-lbl">Series</span><input type="number" min="1" max="10" data-sets="'+i+'" value="'+x.sets+'" aria-label="Series"></span><span><span class="mini-lbl">'+(e.type==="tiempo"?'Seg':'Reps')+'</span><input type="text" data-reps="'+i+'" value="'+esc(x.reps||"")+'" placeholder="8-10" aria-label="Repeticiones"></span><span><span class="mini-lbl">Desc.</span><select data-rest="'+i+'" aria-label="Descanso">'+[30,45,60,90,120,150,180,240].map(v => '<option value="'+v+'"'+(v===x.rest?' selected':'')+'>'+clock(v)+'</option>').join("")+'</select></span>')
-          +'</div></div>'; }).join("")+'</div>' : '<p class="hint" style="margin:0">Todavía no has añadido ejercicios.</p>')
+          +'</div>'+(e.type !== "cardio" ? '<div class="ealts"><span class="mini-lbl">Alternativas si está ocupada</span><div class="ealt-row">'+(x.alts||[]).map((id,k) => '<span class="ach">⇄ '+esc(exOf(id).name)+'<button type="button" data-ard="'+i+':'+k+'" aria-label="Quitar alternativa">×</button></span>').join("")+((x.alts||[]).length < 2 ? '<button type="button" class="aadd" data-aadd="'+i+'">+ Alternativa</button>' : '')+'</div></div>' : '')+'</div>'; }).join("")+'</div>' : '<p class="hint" style="margin:0">Todavía no has añadido ejercicios.</p>')
       +'<button class="linkbtn" type="button" id="addEx" style="align-self:flex-start">+ Añadir ejercicio</button></div>'
       +'<div class="actions">'+(editing?'<button class="btn danger" type="button" id="del">Archivar o borrar</button>':'')+'<span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>'
       +(confirmDel ? '<div class="confirm"><b>Archivar</b> la quita de la lista pero conserva tus entrenos y récords (útil cuando cambias de rutina cada mes). <b>Borrar</b> la elimina; tus entrenos pasados se mantienen igualmente.<div class="row"><button class="btn" type="button" id="arch">Archivar</button><button class="btn danger solid" type="button" id="kill">Borrar</button><button class="btn" type="button" id="no">Cancelar</button></div></div>' : '')
@@ -1272,6 +1329,8 @@ function openRoutine(r){
     form.querySelectorAll("[data-rest]").forEach(i => i.addEventListener("change", () => { f.items[+i.dataset.rest].rest = +i.value; }));
     form.querySelectorAll("[data-up]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.up; f.items.splice(i-1, 0, f.items.splice(i,1)[0]); draw(); }));
     form.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => { f.items.splice(+b.dataset.rm,1); draw(); }));
+    form.querySelectorAll("[data-ard]").forEach(b => b.addEventListener("click", () => { const [i,k] = b.dataset.ard.split(":").map(Number); f.items[i].alts.splice(k,1); draw(); }));
+    form.querySelectorAll("[data-aadd]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.aadd, base = exOf(f.items[i].ex); openPicker(e => { const x = f.items[i]; if (e.id !== x.ex && !(x.alts||[]).includes(e.id)) x.alts = (x.alts||[]).concat(e.id).slice(0,2); draw(); }, draw, base.group); }));
     on("addEx", () => openPicker(e => { f.items.push({ex:e.id, sets:e.type==="cardio"?1:3, reps:e.type==="cardio"?"20 min":e.type==="tiempo"?"45":"8-10", rest:e.type==="cardio"?0:state.restDefault}); draw(); }, draw));
     document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
     on("cancel", closeSheet);
@@ -1292,8 +1351,8 @@ function openRoutine(r){
 }
 
 /* ---------- selector de ejercicios ---------- */
-function openPicker(onPick, onBack){
-  let q = "", g = "";
+function openPicker(onPick, onBack, g0){
+  let q = "", g = g0 || "";
   const draw = () => {
     const words = norm(q).split(/\s+/).filter(Boolean);
     const list = state.ex.filter(e => { if (g && e.group !== g) return false; const hay = norm(e.name+" "+(EX_KW[e.id]||"")+" "+e.group); return words.every(w => hay.includes(w)); }).sort((a,b) => a.name.localeCompare(b.name,"es"));
@@ -1492,8 +1551,144 @@ const portion = (f, g) => ({kcal:f.kcal*g/100, p:f.p*g/100, c:f.c*g/100, f:f.f*g
 const amountTxt = (x) => { const f = foodOf(x.food); if (f && f.u && f.ug && Math.abs(x.g/f.ug - Math.round(x.g/f.ug)) < .01) { const n = Math.round(x.g/f.ug); return n+" "+f.u+(n>1?(/[aeiouáéó]$/.test(f.u)?"s":"es"):"")+" · "+n0(x.g)+" g"; } return n0(x.g)+" g"; };
 
 /* ---------- vista Dieta ---------- */
+/* ---------- platos y menú semanal ---------- */
+let dietMode = "diario", planDay = new Date().getDay();
+const comboOf = id => state.combos.find(c => c.id === id);
+const comboSum = c => sumItems(c.items);
+function addCombo(d, meal, id, quiet){
+  const c = comboOf(id); if (!c) return; state.log[d] = dayLog(d);
+  c.items.forEach(x => state.log[d][meal].push(Object.assign({}, x, {id:uid(), combo:c.id})));
+  if (!quiet) { save(); render(); buzz(12); toast("«"+c.name+"» añadido a "+meal.toLowerCase()); }
+}
+const plannedFor = (d, m) => ((state.plan[parse(d).getDay()] || {})[m] || []).map(comboOf).filter(Boolean);
+const plannedLeft = (d, m) => { const done = new Set(((state.log[d]||{})[m]||[]).map(x => x.combo).filter(Boolean)); return plannedFor(d, m).filter(c => !done.has(c.id)); };
+function plannedBanner(d){
+  const left = MEALS.flatMap(m => plannedLeft(d, m)); if (!left.length) return "";
+  const k = left.reduce((s,c) => s + comboSum(c).kcal, 0);
+  return '<div class="planb"><span><b>Menú previsto</b>'+left.length+' plato'+(left.length===1?'':'s')+' pendiente'+(left.length===1?'':'s')+' · '+n0(k)+' kcal</span><button type="button" class="btn primary" id="planAll">Añadir todo</button></div>';
+}
+const plannedRows = (d, m) => plannedLeft(d, m).map(c => { const t = comboSum(c); return '<div class="fi plan"><span class="n"><b>'+esc(c.name)+'</b><small>Previsto · '+n0(t.kcal)+' kcal · P '+n0(t.p)+'</small></span><button type="button" class="padd" data-qp="'+m+'|'+c.id+'">Añadir</button></div>'; }).join("");
+const quickPlatos = (d, m) => { const pl = new Set(plannedFor(d, m).map(c => c.id)), done = new Set(((state.log[d]||{})[m]||[]).map(x => x.combo)); const cs = state.combos.filter(c => c.meal === m && !pl.has(c.id) && !done.has(c.id)).slice(0,4); return cs.length ? '<div class="qps">'+cs.map(c => '<button type="button" data-qp="'+m+'|'+c.id+'">+ '+esc(c.name)+' <small>'+n0(comboSum(c).kcal)+'</small></button>').join("")+'</div>' : ""; };
+const dietToggle = () => '<div class="dtog" role="tablist"><button type="button" data-dm="diario" aria-pressed="'+(dietMode==="diario")+'">Diario</button><button type="button" data-dm="plan" aria-pressed="'+(dietMode==="plan")+'">Menú semanal</button><button type="button" data-dm="platos" aria-pressed="false">Mis platos</button></div>';
+function bindDietToggle(){ $view.querySelectorAll("[data-dm]").forEach(b => b.addEventListener("click", () => { if (b.dataset.dm === "platos") { openPlatos(); return; } dietMode = b.dataset.dm; render(); window.scrollTo(0,0); })); }
+
+/* editor de platos */
+const prevHTML = t => '<div><b>'+n0(t.kcal)+'</b><small>kcal</small></div><div><b>'+n1(t.p)+'</b><small>Prot.</small></div><div><b>'+n1(t.c)+'</b><small>Hidr.</small></div><div><b>'+n1(t.f)+'</b><small>Grasa</small></div>';
+const ingTxt = x => { const fd = foodOf(x.food); return n0(x.kcal)+' kcal · P '+n1(x.p)+' · H '+n1(x.c)+' · G '+n1(x.f)+(fd && fd.u && fd.ug ? ' · ≈ '+n1(x.g/fd.ug)+' '+fd.u : ''); };
+function openPlato(c, meal0, onDone, onBack){
+  const editing = !!c, P = editing ? {name:c.name, meal:c.meal||"", items:c.items.map(x => Object.assign({}, x))} : {name:"", meal:meal0||"Desayuno", items:[]};
+  let q = "";
+  const calc = x => { const fd = foodOf(x.food); if (fd) Object.assign(x, portion(fd, x.g)); return x; };
+  const drawRes = () => {
+    const el = document.getElementById("pres"); if (!el) return;
+    if (!q) { el.innerHTML = ""; return; }
+    const list = state.foods.filter(x => norm(x.name).includes(norm(q))).slice(0,8);
+    el.innerHTML = list.map(x => '<button type="button" class="fl" data-pi="'+x.id+'"><span class="n"><b>'+esc(x.name)+'</b><small>'+n0(x.kcal)+' kcal / 100 g'+(x.u?' · 1 '+esc(x.u)+' = '+x.ug+' g':'')+'</small></span><span class="k">+ Añadir</span></button>').join("") || '<p class="hint">Sin resultados. Créalo desde «Crear alimento».</p>';
+    el.querySelectorAll("[data-pi]").forEach(b => b.addEventListener("click", () => { const fd = foodOf(b.dataset.pi); P.items.push(calc({food:fd.id, name:fd.name, g:fd.ug || 100})); q = ""; draw(); }));
+  };
+  const draw = () => {
+    const t = sumItems(P.items);
+    $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">'+(editing?'Editar plato':'Nuevo plato')+'</h2>'
+      +'<div class="field"><label for="pn">Nombre</label><input type="text" id="pn" maxlength="40" value="'+esc(P.name)+'" placeholder="Bowl de skyr" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px"></div>'
+      +'<div class="field"><span class="lbl">Suele ser de</span><div class="mchips">'+MEALS.map(m => '<button type="button" data-pm="'+m+'" aria-pressed="'+(P.meal===m)+'">'+m+'</button>').join("")+'</div></div>'
+      +'<div class="field"><span class="lbl">Ingredientes (lo que lleva una ración)</span>'
+      +(P.items.length ? '<div class="panel" style="padding:8px 12px">'+P.items.map((x,i) => { const fd = foodOf(x.food); return '<div class="ing ping"><span class="n">'+esc(x.name)+'<small id="ps'+i+'">'+ingTxt(x)+'</small></span><input type="number" inputmode="decimal" data-pg="'+i+'" value="'+x.g+'" aria-label="Gramos de '+esc(x.name)+'"><span class="u">g</span><button type="button" class="x" data-prm="'+i+'" aria-label="Quitar">×</button></div>'; }).join("")+'</div>' : '<p class="hint" style="margin:0">Busca abajo y añade cada ingrediente con sus gramos.</p>')
+      +'<input class="srch" type="search" id="pq" placeholder="Añadir: skyr, cereales, miel, chía…" autocomplete="off" value="'+esc(q)+'" style="margin-top:8px" aria-label="Buscar ingrediente"><div class="flist" id="pres" style="max-height:220px"></div></div>'
+      +'<div class="preview" id="pprev">'+prevHTML(t)+'</div>'
+      +'<div class="actions">'+(editing?'<button class="btn danger" type="button" id="pdel">Borrar</button>':'')+'<button class="btn" type="button" id="pback">Volver</button><span class="grow"></span><button class="btn primary" type="submit">Guardar plato</button></div></form></div>';
+    const pn = document.getElementById("pn"); pn.addEventListener("input", () => { P.name = pn.value; });
+    document.querySelectorAll("[data-pm]").forEach(b => b.addEventListener("click", () => { P.meal = b.dataset.pm; document.querySelectorAll("[data-pm]").forEach(x => x.setAttribute("aria-pressed", x===b)); }));
+    document.querySelectorAll("[data-pg]").forEach(i => i.addEventListener("input", () => { const k = +i.dataset.pg, x = calc(Object.assign(P.items[k], {g:Math.max(0, num(i.value))})); const sm = document.getElementById("ps"+k); if (sm) sm.textContent = ingTxt(x); document.getElementById("pprev").innerHTML = prevHTML(sumItems(P.items)); }));
+    document.querySelectorAll("[data-prm]").forEach(b => b.addEventListener("click", () => { P.items.splice(+b.dataset.prm,1); draw(); }));
+    const pq = document.getElementById("pq"); pq.addEventListener("input", () => { q = pq.value; drawRes(); });
+    if (q) { pq.focus(); drawRes(); }
+    on("pback", () => onBack ? onBack() : closeSheet());
+    on("pdel", () => { const i = state.combos.indexOf(c); state.combos.splice(i,1); Object.values(state.plan).forEach(dd => MEALS.forEach(m => { if (dd[m]) dd[m] = dd[m].filter(id => id !== c.id); })); save(); closeSheet(); render(); toast("Plato borrado", {label:"Deshacer", fn:() => { state.combos.splice(i,0,c); save(); render(); }}); });
+    document.getElementById("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = P.name.trim(); if (!name) { toast("Ponle un nombre al plato"); pn.focus(); return; }
+      if (!P.items.length) { toast("Añade al menos un ingrediente"); return; }
+      const data = {name, meal:P.meal, items:P.items.map(x => { const y = calc(Object.assign({}, x)); delete y.id; delete y.combo; return y; })};
+      let res; if (editing) { Object.assign(c, data); res = c; } else { res = Object.assign({id:uid()}, data); state.combos.push(res); }
+      save(); buzz(15); toast((editing ? "Plato guardado: " : "Plato creado: ")+n0(sumItems(res.items).kcal)+" kcal");
+      if (onDone) onDone(res); else { closeSheet(); render(); }
+    });
+  };
+  draw();
+}
+function openPlatos(){
+  const draw = () => {
+    const list = state.combos.slice().sort((a,b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.name.localeCompare(b.name,"es"));
+    $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Mis platos</h2>'
+      +'<p class="hint" style="margin:-8px 0 10px">Platos completos con sus cantidades. Se añaden de un toque en cada comida y en tu menú semanal.</p>'
+      +(list.length ? '<div class="flist" style="max-height:52vh">'+list.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pe="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.meal?c.meal+' · ':'')+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' · H '+n0(t.c)+' · G '+n0(t.f)+'</span></button>'; }).join("")+'</div>' : '<div class="empty"><b>Aún no tienes platos</b>Crea tu primer plato, por ejemplo tu bowl de desayuno.</div>')
+      +'<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="pnew">+ Nuevo plato</button><span class="grow"></span><button class="btn" type="button" id="pclose">Cerrar</button></div></div></div>';
+    document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+    on("pclose", closeSheet);
+    on("pnew", () => openPlato(null, "Desayuno", () => openPlatos(), () => openPlatos()));
+    document.querySelectorAll("[data-pe]").forEach(b => b.addEventListener("click", () => openPlato(comboOf(b.dataset.pe), null, () => openPlatos(), () => openPlatos())));
+  };
+  draw();
+}
+
+/* vista Menú semanal */
+const WEEK = [1,2,3,4,5,6,0], WD_L = {1:"Lunes",2:"Martes",3:"Miércoles",4:"Jueves",5:"Viernes",6:"Sábado",0:"Domingo"};
+function planTotals(w){ const dd = state.plan[w] || {}; return sumItems(MEALS.flatMap(m => (dd[m]||[]).map(comboOf).filter(Boolean).flatMap(c => c.items))); }
+const planGoals = w => state.planTrain[w] && state.goalsT && state.goalsT.kcal ? state.goalsT : state.goals;
+const fitCls = (v, g) => !g ? "" : v > g*1.1 ? " over" : v < g*.9 ? " under" : " ok";
+function renderPlan(){
+  const w = planDay, G = planGoals(w), t = planTotals(w), dd = state.plan[w] = state.plan[w] || {};
+  const filled = WEEK.filter(x => planTotals(x).kcal > 0), avg = k => filled.length ? filled.reduce((s,x) => s + planTotals(x)[k], 0)/filled.length : 0;
+  let h = hero({eyebrow:'Dieta', cls:'gymh', title:'Menú <em>semanal</em>', sub: filled.length ? 'Media prevista: <b>'+n0(avg("kcal"))+'</b> kcal · P '+n0(avg("p"))+' g' : 'Planifica tus platos para cada día'});
+  h += dietToggle();
+  h += '<div class="panel wplan">'+WEEK.map(x => { const T = planTotals(x), GG = planGoals(x), r = GG.kcal ? Math.min(1.15, T.kcal/GG.kcal) : (T.kcal ? .6 : 0);
+      return '<button type="button" class="wrow'+(x===w?' sel':'')+'" data-pd="'+x+'"><span class="d">'+WD_L[x].slice(0,3)+(state.planTrain[x]?'<i title="Entreno">●</i>':'')+'</span><span class="bar'+fitCls(T.kcal, GG.kcal)+'"><i style="width:'+(r/1.15*100)+'%"></i>'+(GG.kcal?'<em style="left:'+(100/1.15)+'%"></em>':'')+'</span><span class="k">'+(T.kcal?n0(T.kcal):'—')+'</span></button>'; }).join("")
+    +'<p class="hint" style="margin:8px 0 0">La raya marca tu objetivo de kcal de ese día. ● = día de entreno.</p></div>';
+  const mac = (k, l) => { const g = G[k]||0, v = t[k]; return '<div class="mac'+fitCls(v,g).replace(" ok","")+'" style="--m:'+MACRO_COL[k]+'"><small>'+l+'</small><b>'+n0(v)+'<span>'+(g?'/ '+n0(g)+' g':'g')+'</span></b><div class="meter"><i style="width:'+(g?Math.min(100,v/g*100):0)+'%"></i></div></div>'; };
+  h += '<div class="section-t"><span>'+WD_L[w]+'</span><button type="button" class="trn'+(state.planTrain[w]?' on':'')+'" id="pTrain">'+(state.planTrain[w]?'● Día de entreno':'○ Día de descanso')+'</button></div>'
+    +'<div class="panel"><div class="ptot"><b>'+n0(t.kcal)+'</b><span>'+(G.kcal?'de '+n0(G.kcal)+' kcal':'kcal')+'</span>'+(G.kcal ? '<em class="'+fitCls(t.kcal,G.kcal).trim()+'">'+(t.kcal > G.kcal*1.1 ? 'Te pasas '+n0(t.kcal-G.kcal) : t.kcal < G.kcal*.9 ? 'Faltan '+n0(G.kcal-t.kcal) : 'En tu objetivo')+'</em>' : '')+'</div><div class="macros">'+mac("p","Proteína")+mac("c","Hidratos")+mac("f","Grasa")+'</div></div>';
+  MEALS.forEach(m => {
+    const cs = (dd[m]||[]).map(comboOf).filter(Boolean);
+    h += '<div class="meal"><div class="meal-h"><span class="mi">'+SV(MEAL_ICO[m],1.9)+'</span><b>'+m+'</b><small>'+(cs.length?n0(sumItems(cs.flatMap(c => c.items)).kcal)+' kcal':'')+'</small><button type="button" class="add" data-pa="'+m+'" aria-label="Añadir plato a '+m+'">'+PLUS+'</button></div>'
+      + cs.map((c,i) => { const T = comboSum(c); return '<div class="fi"><span class="n"><b>'+esc(c.name)+'</b><small>P '+n0(T.p)+' · H '+n0(T.c)+' · G '+n0(T.f)+'</small></span><span class="k">'+n0(T.kcal)+'</span><button type="button" class="px" data-px="'+m+'|'+i+'" aria-label="Quitar">×</button></div>'; }).join("")+'</div>';
+  });
+  h += '<div class="row" style="margin-top:14px;gap:8px"><button class="btn" type="button" id="pCopy">Copiar '+WD_L[w].toLowerCase()+' a otros días</button><button class="btn" type="button" id="pClear">Vaciar día</button></div>'
+    +'<p class="hint">En el diario, cada día te sale su menú previsto con un botón para añadirlo de un toque.</p>';
+  $view.innerHTML = h; bindDietToggle();
+  $view.querySelectorAll("[data-pd]").forEach(b => b.addEventListener("click", () => { planDay = +b.dataset.pd; render(); }));
+  on("pTrain", () => { state.planTrain[w] = !state.planTrain[w]; save(); render(); if (state.planTrain[w] && !(state.goalsT && state.goalsT.kcal)) toast("Pon tus objetivos de días de entreno en Ajustes (opcional)"); });
+  $view.querySelectorAll("[data-px]").forEach(b => b.addEventListener("click", () => { const [m,i] = b.dataset.px.split("|"); dd[m].splice(+i,1); save(); render(); }));
+  $view.querySelectorAll("[data-pa]").forEach(b => b.addEventListener("click", () => pickPlato(b.dataset.pa, id => { (dd[b.dataset.pa] = dd[b.dataset.pa] || []).push(id); save(); render(); })));
+  on("pClear", () => { const old = JSON.parse(JSON.stringify(dd)); state.plan[w] = {}; save(); render(); toast(WD_L[w]+" vaciado", {label:"Deshacer", fn:() => { state.plan[w] = old; save(); render(); }}); });
+  on("pCopy", () => {
+    $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Copiar '+WD_L[w].toLowerCase()+'</h2><p class="hint" style="margin:-8px 0 10px">Se sustituye el menú de los días que marques.</p><div class="mchips">'
+      + WEEK.filter(x => x !== w).map(x => '<button type="button" data-cx="'+x+'" aria-pressed="false">'+WD_L[x]+'</button>').join("")+'</div><div class="row" style="margin-top:8px"><button type="button" class="linkbtn" id="cxWork">Laborables</button><button type="button" class="linkbtn" id="cxAll">Todos</button></div>'
+      +'<div class="actions"><span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Copiar</button></div></form></div>';
+    const tg = b => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+    document.querySelectorAll("[data-cx]").forEach(b => b.addEventListener("click", () => tg(b)));
+    on("cxWork", () => document.querySelectorAll("[data-cx]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.cx >= 1 && +b.dataset.cx <= 5))));
+    on("cxAll", () => document.querySelectorAll("[data-cx]").forEach(b => b.setAttribute("aria-pressed","true")));
+    document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+    on("cancel", closeSheet);
+    document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); const sel = [...document.querySelectorAll('[data-cx][aria-pressed="true"]')].map(b => +b.dataset.cx); if (!sel.length) return; sel.forEach(x => { state.plan[x] = JSON.parse(JSON.stringify(dd)); }); save(); closeSheet(); render(); toast("Copiado a "+sel.length+" día"+(sel.length===1?"":"s")); });
+  });
+}
+function pickPlato(meal, onPick){
+  const list = state.combos.slice().sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es"));
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Plato para '+meal.toLowerCase()+'</h2>'
+    +(list.length ? '<div class="flist" style="max-height:52vh">'+list.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pk="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.meal?c.meal+' · ':'')+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' g</span></button>'; }).join("")+'</div>' : '<div class="empty"><b>Aún no tienes platos</b>Crea el primero y lo podrás usar en todo el menú.</div>')
+    +'<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="pknew">+ Nuevo plato</button><span class="grow"></span><button class="btn" type="button" id="pkc">Cancelar</button></div></div></div>';
+  document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+  on("pkc", closeSheet);
+  on("pknew", () => openPlato(null, meal, c => { closeSheet(); onPick(c.id); }, () => pickPlato(meal, onPick)));
+  document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => { closeSheet(); onPick(b.dataset.pk); }));
+}
+
+const isTrainDay = d => !!state.planTrain[parse(d).getDay()];
+const goalsFor = d => isTrainDay(d) && state.goalsT && state.goalsT.kcal ? state.goalsT : state.goals;
 function renderDiet(){
-  const d = dietDay, td = today(), dt = parse(d), log = dayLog(d), t = dayTotals(d), G = state.goals;
+  if (dietMode === "plan") { renderPlan(); return; }
+  const d = dietDay, td = today(), dt = parse(d), log = dayLog(d), t = dayTotals(d), G = goalsFor(d);
   const goal = G.kcal || 0, pct = goal ? Math.min(100, Math.round(t.kcal/goal*100)) : null, over = goal && t.kcal > goal;
   const from = heroPct.day === "d"+d ? heroPct.v : 0;
   const left = goal - t.kcal;
@@ -1502,18 +1697,20 @@ function renderDiet(){
     nav:(d!==td?'<button class="pill" type="button" id="dNow">Hoy</button>':'')+'<button class="icbtn" type="button" id="dPrev" aria-label="Día anterior">'+AL+'</button><button class="icbtn" type="button" id="dNext" aria-label="Día siguiente">'+AR+'</button>',
     cls:'gymh',
     title:cap(DIAS[dt.getDay()])+' <em>'+dt.getDate()+'</em>',
-    sub:'<b>'+n0(t.kcal)+'</b>'+(goal?' de '+n0(goal):'')+' kcal'+(goal ? '<br>'+(over ? 'Te pasas '+n0(-left)+' kcal' : 'Quedan '+n0(left)+' kcal') : '<br>Pon tu objetivo en Ajustes'),
+    sub:'<b>'+n0(t.kcal)+'</b>'+(goal?' de '+n0(goal):'')+' kcal'+(G === state.goalsT ? ' · día de entreno' : '')+(goal ? '<br>'+(over ? 'Te pasas '+n0(-left)+' kcal' : 'Quedan '+n0(left)+' kcal') : '<br>Pon tu objetivo en Ajustes'),
     right:'<div class="gtrio">'+ringHTML(pct===null?0:pct, '<b>'+n0(t.kcal)+'</b><small>kcal</small>', n0(t.kcal)+' kcal'+(goal?' de '+n0(goal):''), pct===100 && !over, from, over)
       +'<div class="mbars" role="img" aria-label="Proteína '+n0(t.p)+' g, hidratos '+n0(t.c)+' g, grasa '+n0(t.f)+' g">'+[["p","P","#8FA9E0"],["c","H","#E4CB94"],["f","G","#9FD3B4"]].map(([k,l,col]) => { const g = G[k]||0, r = g ? Math.min(1, t[k]/g) : (t[k] ? .5 : 0); return '<div class="mb'+(g && t[k] > g*1.1 ? ' over' : '')+'" style="--m:'+col+'"><small>'+l+'</small><span class="tr"><i style="height:'+(r*100)+'%"></i></span><b>'+n0(t[k])+'<span>g</span></b></div>'; }).join("")+'</div></div>'
   });
   h += exampleBanner();
+  h += dietToggle() + plannedBanner(d);
   const mac = (k, label) => { const v = t[k], g = G[k]||0, r = g ? v/g : 0; return '<div class="mac'+(g && v > g*1.1 ? ' over' : '')+'" style="--m:'+MACRO_COL[k]+'"><small>'+label+'</small><b>'+n0(v)+'<span>'+(g?'/ '+n0(g)+' g':'g')+'</span></b><div class="meter"><i style="width:'+Math.min(100, r*100)+'%"></i></div></div>'; };
   h += '<div class="panel" style="margin-top:16px"><div class="macros">'+mac("p","Proteína")+mac("c","Hidratos")+mac("f","Grasa")+'</div></div>';
   MEALS.forEach(m => {
     const items = log[m], s = sumItems(items);
     h += '<div class="meal"><div class="meal-h"><span class="mi">'+SV(MEAL_ICO[m],1.9)+'</span><b>'+m+'</b><small>'+(items.length ? n0(s.kcal)+' kcal · '+n0(s.p)+' g prot.' : '')+'</small><button type="button" class="add" data-add="'+m+'" aria-label="Añadir a '+m+'">'+PLUS+'</button></div>'
+      + plannedRows(d, m) + quickPlatos(d, m)
       + items.map((x,i) => '<button type="button" class="fi" data-it="'+m+'|'+i+'"><span class="n"><b>'+esc(x.name)+'</b><small>'+amountTxt(x)+' · P '+n0(x.p)+' · H '+n0(x.c)+' · G '+n0(x.f)+'</small></span><span class="k">'+n0(x.kcal)+'</span></button>').join("")
-      + (items.length ? '<div class="meal-f"><button class="linkbtn" type="button" data-savecombo="'+m+'">Guardar como comida</button>'+(d!==addDays(td,-1)||true?'<button class="linkbtn" type="button" data-copy="'+m+'">Copiar a otro día</button>':'')+'</div>' : (state.log[addDays(d,-1)] && (state.log[addDays(d,-1)][m]||[]).length ? '<div class="meal-f"><button class="linkbtn" type="button" data-yest="'+m+'">Repetir lo de ayer</button></div>' : ''))
+      + (items.length ? '<div class="meal-f"><button class="linkbtn" type="button" data-savecombo="'+m+'">Guardar como plato</button>'+(d!==addDays(td,-1)||true?'<button class="linkbtn" type="button" data-copy="'+m+'">Copiar a otro día</button>':'')+'</div>' : (state.log[addDays(d,-1)] && (state.log[addDays(d,-1)][m]||[]).length ? '<div class="meal-f"><button class="linkbtn" type="button" data-yest="'+m+'">Repetir lo de ayer</button></div>' : ''))
       + '</div>';
   });
   /* semana */
@@ -1535,6 +1732,9 @@ function renderDiet(){
   $view.querySelectorAll("[data-savecombo]").forEach(b => b.addEventListener("click", () => openSaveCombo(log[b.dataset.savecombo], b.dataset.savecombo)));
   $view.querySelectorAll("[data-yest]").forEach(b => b.addEventListener("click", () => { const m = b.dataset.yest; const src = state.log[addDays(d,-1)][m]; state.log[d] = dayLog(d); state.log[d][m] = src.map(x => Object.assign({}, x, {id:uid()})); save(); render(); toast(m+" de ayer copiado"); }));
   $view.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => openCopy(d, b.dataset.copy)));
+  bindDietToggle();
+  $view.querySelectorAll("[data-qp]").forEach(b => b.addEventListener("click", () => { const [m, id] = b.dataset.qp.split("|"); addCombo(d, m, id); }));
+  on("planAll", () => { let n = 0; MEALS.forEach(m => plannedLeft(d, m).forEach(c => { addCombo(d, m, c.id, true); n++; })); save(); render(); toast(n+" plato"+(n===1?"":"s")+" del menú añadido"+(n===1?"":"s")); });
 }
 
 /* ---------- añadir alimento ---------- */
@@ -1550,22 +1750,21 @@ function openAddFood(d, meal){
       const r = recent();
       body = r.length ? r.map(z => '<button type="button" class="fl" data-f="'+z.f.id+'" data-g="'+z.g+'"><span class="n"><b>'+esc(z.f.name)+'</b><small>Última vez '+n0(z.g)+' g</small></span><span class="k">'+n0(z.f.kcal*z.g/100)+' kcal</span></button>').join("") : '<p class="hint">Aquí aparecerán los alimentos que uses. Busca uno arriba o mira la lista completa.</p>';
     } else {
-      body = state.combos.length ? state.combos.map(c => { const s = sumItems(c.items); return '<button type="button" class="fl" data-combo="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(s.kcal)+' kcal<br>P '+n0(s.p)+' g</span></button>'; }).join("") : '<p class="hint">Todavía no tienes comidas guardadas. En cada comida del día tienes «Guardar como comida».</p>';
+      body = state.combos.length ? state.combos.slice().sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es")).map(c => { const s = sumItems(c.items); return '<button type="button" class="fl" data-combo="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(s.kcal)+' kcal<br>P '+n0(s.p)+' g</span></button>'; }).join("") : '<p class="hint">Todavía no tienes comidas guardadas. En cada comida del día tienes «Guardar como comida».</p>';
     }
     document.getElementById("flist").innerHTML = body;
     document.querySelectorAll(".tabs2 button").forEach(b => b.setAttribute("aria-pressed", String(!q && b.dataset.t === tab)));
     document.getElementById("flist").querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => openAmount(d, meal, foodOf(b.dataset.f), b.dataset.g ? +b.dataset.g : null)));
     document.getElementById("flist").querySelectorAll("[data-combo]").forEach(b => b.addEventListener("click", () => {
-      const c = state.combos.find(x => x.id === b.dataset.combo); state.log[d] = dayLog(d);
-      c.items.forEach(x => state.log[d][meal].push(Object.assign({}, x, {id:uid()}))); save(); closeSheet(); render(); toast("«"+c.name+"» añadida a "+meal.toLowerCase());
+      closeSheet(); addCombo(d, meal, b.dataset.combo);
     }));
   };
   $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Añadir a '+meal.toLowerCase()+'</h2>'
     +'<div class="field" style="margin-bottom:6px"><label for="mealSel">Comida</label><select id="mealSel">'+MEALS.map(m => '<option'+(m===meal?' selected':'')+'>'+m+'</option>').join("")+'</select></div>'
     +'<input class="srch" type="search" id="fq" placeholder="Buscar alimento: pollo, arroz, yogur…" autocomplete="off" aria-label="Buscar alimento">'
-    +'<div class="tabs2"><button type="button" data-t="rec">Recientes</button><button type="button" data-t="all">Todos</button><button type="button" data-t="combo">Mis comidas</button></div>'
+    +'<div class="tabs2"><button type="button" data-t="rec">Recientes</button><button type="button" data-t="all">Todos</button><button type="button" data-t="combo">Mis platos</button></div>'
     +'<div class="flist" id="flist"></div>'
-    +'<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="newFood">Crear alimento</button><button class="btn" type="button" id="newRecipe">Crear receta</button><button class="btn" type="button" id="quick">Solo calorías</button><span class="grow"></span><button class="btn" type="button" id="close">Cerrar</button></div></div></div>';
+    +'<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="newFood">Crear alimento</button><button class="btn" type="button" id="newPlato">Crear plato</button><button class="btn" type="button" id="newRecipe">Crear receta</button><button class="btn" type="button" id="quick">Solo calorías</button><span class="grow"></span><button class="btn" type="button" id="close">Cerrar</button></div></div></div>';
   document.getElementById("mealSel").addEventListener("change", e => { meal = e.target.value; document.getElementById("sT").textContent = "Añadir a "+meal.toLowerCase(); });
   document.getElementById("fq").addEventListener("input", e => { q = e.target.value; draw(); });
   document.querySelectorAll(".tabs2 button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.t; q = ""; document.getElementById("fq").value = ""; draw(); }));
@@ -1574,6 +1773,7 @@ function openAddFood(d, meal){
   on("newFood", () => openFood(null, document.getElementById("fq").value, f => openAmount(d, meal, f), () => openAddFood(d, meal)));
   on("newRecipe", () => openRecipe(null, f => openAmount(d, meal, f), () => openAddFood(d, meal)));
   on("quick", () => openQuick(d, meal));
+  on("newPlato", () => openPlato(null, meal, c => { closeSheet(); addCombo(d, meal, c.id); }, () => openAddFood(d, meal)));
   if (!recent().length) tab = "all";
   draw();
 }
@@ -1706,7 +1906,7 @@ function openRecipe(f, onDone, onBack){
   draw();
 }
 function openSaveCombo(items, meal){
-  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Guardar como comida</h2>'
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Guardar como plato</h2>'
     +'<p class="hint" style="margin:-8px 0 12px">'+items.map(x => esc(x.name)).join(", ")+' · '+n0(sumItems(items).kcal)+' kcal</p>'
     +'<div class="field"><label for="cn">Nombre</label><input type="text" id="cn" maxlength="40" placeholder="Mi '+meal.toLowerCase()+' habitual" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px"></div>'
     +'<div class="actions"><span class="grow"></span><button class="btn" type="button" id="cancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div></form></div>';
@@ -1716,7 +1916,7 @@ function openSaveCombo(items, meal){
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
     const n = document.getElementById("cn").value.trim() || "Mi "+meal.toLowerCase()+" habitual";
-    state.combos.push({id:uid(), name:n, items:items.map(x => Object.assign({}, x))}); save(); closeSheet(); render(); toast("Guardada en «Mis comidas»");
+    state.combos.push({id:uid(), name:n, meal, items:items.map(x => { const y = Object.assign({}, x); delete y.combo; return y; })}); save(); closeSheet(); render(); toast("Guardado en «Mis platos»");
   });
 }
 function openCopy(d, meal){
@@ -1746,6 +1946,8 @@ function renderSettings(){
     +'<div class="grid2">'+gi("gk","Kcal",G.kcal,"2400")+gi("gp","Proteína (g)",G.p,"150")+gi("gc","Hidratos (g)",G.c,"270")+gi("gf","Grasa (g)",G.f,"75")+'</div>'
     +(G.p||G.c||G.f ? '<p class="hint" style="margin:0 0 10px">Tus macros suman unas '+n0(kFromMacros)+' kcal (4 por gramo de proteína e hidratos, 9 por gramo de grasa).</p>' : '')
     +'<button class="btn primary" type="button" id="saveG">Guardar objetivos</button></div>'
+    +(()=>{ const T = state.goalsT || {}; return '<div class="card"><h2>Objetivos en días de entreno</h2><p>Opcional. Si los rellenas, se usan los días que marques como «entreno» en tu menú semanal (por ejemplo, con más hidratos).</p>'
+      +'<div class="grid2">'+gi("tk","Kcal",T.kcal,"2600")+gi("tp","Proteína (g)",T.p,"160")+gi("tc","Hidratos (g)",T.c,"310")+gi("tf","Grasa (g)",T.f,"75")+'</div><button class="btn primary" type="button" id="saveT">Guardar</button></div>'; })()
     +'<div class="card"><h2>Objetivo semanal</h2><p>Cuántos días quieres entrenar cada semana. Si lo cumples semana tras semana, sumas racha.</p>'
     +'<div class="stepper"><button type="button" id="wgMinus" aria-label="Menos">−</button><b>'+(state.weekGoal||0)+'</b><button type="button" id="wgPlus" aria-label="Más">+</button><span>'+(state.weekGoal ? 'días por semana' : 'sin objetivo')+'</span></div></div>'
     +'<div class="card"><h2>Vibración</h2><p>Al marcar series, terminar el descanso, conseguir récords y añadir comida.</p>'
@@ -1782,6 +1984,7 @@ function renderSettings(){
   };
   drawFoods();
   document.getElementById("fq").addEventListener("input", e => { foodQ = e.target.value; drawFoods(); });
+  on("saveT", () => { state.goalsT = {kcal:num(document.getElementById("tk").value), p:num(document.getElementById("tp").value), c:num(document.getElementById("tc").value), f:num(document.getElementById("tf").value)}; save(); render(); toast(state.goalsT.kcal ? "Objetivos de entreno guardados" : "Sin objetivos de entreno"); });
   on("saveG", () => { state.goals = {kcal:num(document.getElementById("gk").value), p:num(document.getElementById("gp").value), c:num(document.getElementById("gc").value), f:num(document.getElementById("gf").value)}; delete state.goalsEx; save(); render(); toast("Objetivos guardados"); });
   on("wgMinus", () => { state.weekGoal = Math.max(0, (state.weekGoal||0)-1); save(); render(); });
   on("wgPlus", () => { state.weekGoal = Math.min(7, (state.weekGoal||0)+1); save(); render(); });
