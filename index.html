@@ -442,9 +442,9 @@ body.hero-on::before{background:var(--band,var(--hero-bg))}
 .chart .ar{fill:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent)}
 .chart .pt{fill:var(--surface);stroke:var(--c,var(--accent));stroke-width:2}
 .chart .pt.last{fill:var(--c,var(--accent))}
-.chart .bar{fill:var(--accent)}
-.chart .bar.over{fill:var(--del)}
-.chart .bar.today{fill:var(--today-bg)}
+.chart .cbar{fill:var(--accent)}
+.chart .cbar.over{fill:var(--del)}
+.chart .cbar.today{fill:var(--today-bg)}
 .chart .goal{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:4 4}
 .chart .val{fill:var(--ink);font-weight:700}
 .exlist{display:flex;flex-direction:column}
@@ -1448,7 +1448,7 @@ function openNewExercise(name, onDone, onBack){
 }
 
 /* ---------- gráficos ---------- */
-function niceMax(v){ if (v <= 0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+function niceMax(v){ if (v <= 0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v/p; return ([1,1.5,2,2.5,3,4,5,6,8,10].find(k => n <= k))*p; }
 function lineChart(pts, opt){
   if (pts.length < 2) return '<p class="hint" style="margin:0">Necesitas al menos dos registros para ver la gráfica.</p>';
   const W = 340, H = 170, L = 38, R = 10, T = 14, B = 22, ys = pts.map(p => p.y);
@@ -1837,7 +1837,7 @@ function renderDiet(){
   const W = 340, H = 160, L = 34, B = 22, T = 14, cw = (W-L)/7, bw = Math.min(26, cw*.56), ph = H-B-T, mx = niceMax(Math.max(goal, ...days.map(x => x.k)) * 1.05);
   let ch = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Calorías de los últimos 7 días">';
   [0,.5,1].forEach(f => { const y = T+ph*(1-f); ch += '<line class="grid" x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+3.5)+'" text-anchor="end">'+n0(mx*f)+'</text>'; });
-  days.forEach((x,i) => { const hh = x.k/mx*ph, cx = L+cw*i+cw/2; if (hh) ch += '<rect class="bar'+(goal && x.k>goal*1.05?' over':'')+(x.d===d?' today':'')+'" x="'+(cx-bw/2)+'" y="'+(T+ph-hh)+'" width="'+bw+'" height="'+hh+'" rx="4"><title>'+shortDate(x.d)+': '+n0(x.k)+' kcal</title></rect>'; ch += '<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle"'+(x.d===d?' style="fill:var(--ink);font-weight:700"':'')+'>'+WD[wd(x.d)]+'</text>'; });
+  days.forEach((x,i) => { const hh = x.k/mx*ph, cx = L+cw*i+cw/2; if (hh) ch += '<rect class="cbar'+(goal && x.k>goal*1.05?' over':'')+(x.d===d?' today':'')+'" x="'+(cx-bw/2)+'" y="'+(T+ph-hh)+'" width="'+bw+'" height="'+hh+'" rx="4"><title>'+shortDate(x.d)+': '+n0(x.k)+' kcal</title></rect>'; ch += '<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle"'+(x.d===d?' style="fill:var(--ink);font-weight:700"':'')+'>'+WD[wd(x.d)]+'</text>'; });
   if (goal) { const gy = T+ph*(1-goal/mx); ch += '<line class="goal" x1="'+L+'" x2="'+W+'" y1="'+gy+'" y2="'+gy+'"/>'; }
   ch += '</svg>';
   h += '<div class="section-t"><span>Últimos 7 días</span><small>'+(logged.length ? 'Media '+n0(avg)+' kcal' : 'Sin registros')+'</small></div><div class="panel">'+ch+(goal?'<div class="legend"><span><i style="background:var(--gold);border-radius:0;height:2px;width:14px"></i>Tu objetivo</span></div>':'')+'</div>';
