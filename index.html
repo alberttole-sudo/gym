@@ -736,6 +736,18 @@ body.resting .toast{bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-botto
 .pc.tot.sm{font-size:11px}
 .pc.tot.ok{color:var(--ok)}.pc.tot.over{color:var(--warn)}.pc.tot.under{color:var(--gold)}
 .pc.ml.tot{background:none}
+.pkh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 2px 4px}
+.pkh:first-child{margin-top:4px}
+.pl.solo{font-style:italic;opacity:.9}
+.bumpbtn{display:block;width:100%;margin-top:8px;font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:none;border-radius:10px;padding:8px;color:color-mix(in srgb,var(--gold) 70%,var(--ink))}
+.bumpon{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-radius:10px;padding:6px 8px;font-family:var(--f-ui);font-size:12.5px}
+.bumpon span{flex:1 1 100%;font-weight:700;color:var(--ink);margin:0 0 2px 2px}
+.bumpon button{font-family:var(--f-ui);font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 10px;color:var(--ink)}
+.bumpon button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.bumpon .bx,.sugg2 .bx{margin-left:auto;background:none!important;border:0!important;color:var(--muted)!important;padding:5px 6px!important}
+.bseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-right:4px}
+.bumpon .bseg button{border:0;border-radius:0;padding:5px 11px;background:var(--surface)}
+.bumpon .bseg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -916,6 +928,7 @@ if ((state.foodsV || 1) < 3) {
   state.foodsV = 3;
 }
 if (!state.plans || typeof state.plans !== "object") state.plans = {};
+if (!state.bumps || typeof state.bumps !== "object") state.bumps = {};
 if (!state.planMark || typeof state.planMark !== "object") state.planMark = {};
 if (state.plan && typeof state.plan === "object" && Object.keys(state.plan).length) {
   const wk = monday(today()), P = state.plans[wk] = state.plans[wk] || {};
@@ -1021,7 +1034,16 @@ function weekStreak(){
   for (let i = sts.length-1; i >= 0; i--) { if (sts[i] === "ok") cur++; else if (sts[i] === "fail") break; }
   return {cur, best};
 }
+/* «La próxima vez, más peso»: state.bumps[ex] = {step, sid, date} */
+const incOf = name => /sentadilla|peso muerto|prensa|hip thrust/i.test(name) ? 5 : /mancuerna/i.test(name) ? 2 : 2.5;
+function bumpPending(it){
+  const b = state.bumps[it.ex], a = state.active; if (!b || !a || b.sid === a.id || it.type !== "fuerza" || it.bumpDone) return null;
+  const prev = lastIn(it.ex, a.routine), ds = prev ? doneSets(prev.it) : [], from = ds.length ? Math.max(...ds.map(x => x.w||0)) : 0;
+  if (b.kind === "r") return {b, ds, reps: ds.map(x => (x.r||0) + b.step)};
+  return {b, from, to: from ? Math.round((from + b.step)*100)/100 : 0};
+}
 function suggestion(it){
+  if (bumpPending(it)) return null;
   if (it.type !== "fuerza" || it.sugDone) return null;
   const m = String(it.target||"").match(/(\d+)\s*[-–]\s*(\d+)/), top = m ? +m[2] : parseInt(it.target);
   if (!top) return null;
@@ -1172,6 +1194,7 @@ function renderWorkout(){
     h += '<div class="exc'+(nx && nx[0]===ii ? ' cur' : '')+'" data-ii="'+ii+'"><div class="exc-h"><div class="n"><b>'+esc(it.name)+'</b><small>'+(it.target?'Objetivo: '+esc(it.target)+(it.type==="fuerza"?' reps':'')+' · ':'')+(it.rest?'descanso '+clock(it.rest):'')+'</small><small>'+esc(prevTxt)+'</small></div><button type="button" class="more" data-more="'+ii+'" aria-label="Opciones de '+esc(it.name)+'">'+DOTS+'</button></div>'
       +(it.opts && it.opts.length > 1 ? '<div class="alts" role="group" aria-label="Ejercicio o alternativa"><span class="al-l">'+(it.ex !== it.opts[0] ? 'Alternativa' : 'Si está ocupada')+'</span>'+it.opts.map((id,k) => '<button type="button" data-alt="'+ii+':'+id+'" aria-pressed="'+(id===it.ex)+'">'+(k===0?'':'⇄ ')+esc(exOf(id).name)+'</button>').join("")+'</div>' : '')
       +(exOf(it.ex).note ? '<div class="enote">'+PIN+'<span>'+esc(exOf(it.ex).note)+'</span></div>' : '')
+      +(()=>{ const bp = bumpPending(it); if (!bp) return ''; return '<div class="sugg2 bump"><span>↑ <b>Te apuntaste subir '+(bp.b.kind==="r"?'repeticiones':'peso')+'</b> el '+shortDate(bp.b.date)+'. '+(bp.b.kind==="r" ? (bp.ds.length ? 'Mismo peso, '+(bp.b.step===1?'una rep más':bp.b.step+' reps más')+' por serie: <b>'+bp.reps.join(" · ")+'</b>.' : 'Haz '+bp.b.step+' rep'+(bp.b.step>1?'s':'')+' más por serie.') : (bp.from ? 'La última vez '+n1(bp.from)+' kg: prueba con <b>'+n1(bp.to)+' kg</b>.' : 'Sube '+n1(bp.b.step)+' kg.'))+'</span>'+((bp.b.kind==="r" ? bp.ds.length : bp.from)?'<button type="button" data-bapply="'+ii+'">Aplicar</button>':'')+'<button type="button" class="bx" data-bskip="'+ii+'" aria-label="Hoy no">✕</button></div>'; })()
       +(sg ? '<div class="sugg2"><span>↑ La última vez llegaste a <b>'+sg.top+' reps</b> con '+n1(sg.from)+' kg. Prueba con <b>'+n1(sg.to)+' kg</b>.</span><button type="button" data-apply="'+ii+'">Aplicar</button></div>' : '');
     if (it.type === "cardio") {
       h += '<div class="sets cardio"><span class="hd">#</span><span class="hd">Min</span><span class="hd">Km</span><span class="hd">Kcal</span><span></span>';
@@ -1191,7 +1214,10 @@ function renderWorkout(){
         +'<button type="button" class="sck'+(x.done?' on':'')+(isNx(ii,si)?' nx':'')+'" data-ck="'+ii+'-'+si+'" aria-label="Serie '+(si+1)+' hecha">'+CHECK+'</button>'
         +(x.pr ? '<span class="prb">★ Récord · 1RM estimado '+n1(e1rm(x.w,x.r))+' kg'+(best?' (antes '+n1(best)+')':'')+'</span>' : ''); });
     }
-    h += '</div><div class="addset"><button type="button" data-addset="'+ii+'">+ Serie</button>'+(it.sets.length>1?'<button type="button" data-rmset="'+ii+'">− Quitar última</button>':'')+'</div></div>';
+    const bm = state.bumps[it.ex], mine = bm && bm.sid === a.id;
+    h += '</div><div class="addset"><button type="button" data-addset="'+ii+'">+ Serie</button>'+(it.sets.length>1?'<button type="button" data-rmset="'+ii+'">− Quitar última</button>':'')+'</div>'
+      +(it.type === "fuerza" ? (mine ? '<div class="bumpon"><span>↑ La próxima vez, subir</span><div class="bseg"><button type="button" data-bkind="'+ii+':w" aria-pressed="'+(bm.kind!=="r")+'">Peso</button><button type="button" data-bkind="'+ii+':r" aria-pressed="'+(bm.kind==="r")+'">Reps</button></div>'+(bm.kind==="r" ? [1,2].map(v => '<button type="button" data-bstep="'+ii+':'+v+'" aria-pressed="'+(bm.step===v)+'">+'+v+' rep'+(v>1?'s':'')+'</button>') : [1,2,2.5,5].map(v => '<button type="button" data-bstep="'+ii+':'+v+'" aria-pressed="'+(bm.step===v)+'">+'+n1(v)+' kg</button>')).join("")+'<button type="button" class="bx" data-boff="'+ii+'" aria-label="Quitar">✕</button></div>'
+        : '<button type="button" class="bumpbtn" data-bon="'+ii+'">↑ La próxima vez, subir (peso o reps)</button>') : '')+'</div>';
   });
   h += '<div class="wbar"><button class="btn" type="button" id="addEx">+ Añadir ejercicio</button></div>'
     +'<div class="wbar"><button class="btn primary" type="button" id="finish2">Terminar entreno</button></div>'
@@ -1234,12 +1260,21 @@ function renderWorkout(){
   }));
   $view.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => openExMenu(+b.dataset.more)));
   $view.querySelectorAll("[data-apply]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.apply], sg = suggestion(it); if (!sg) return; it.sets.forEach(x => { if (!x.done) { x.pw = sg.to; if (x.w === undefined || x.w === sg.from) delete x.w; } }); it.sugDone = true; save(); render(); buzz(15); toast("Peso actualizado a "+n1(sg.to)+" kg. ¡A por ello!"); }));
+  $view.querySelectorAll("[data-bon]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.bon]; state.bumps[it.ex] = {kind:"w", step:incOf(it.name), sid:a.id, date:a.date}; save(); render(); buzz(15); toast("Apuntado para la próxima vez. Elige si subes peso o reps"); }));
+  $view.querySelectorAll("[data-bkind]").forEach(b => b.addEventListener("click", () => { const [ii, k] = b.dataset.bkind.split(":"), it = a.items[+ii], bm = state.bumps[it.ex]; if (bm.kind === k || (!bm.kind && k === "w")) return; bm.kind = k; bm.step = k === "r" ? 1 : incOf(it.name); save(); render(); }));
+  $view.querySelectorAll("[data-bstep]").forEach(b => b.addEventListener("click", () => { const [ii, v] = b.dataset.bstep.split(":"), it = a.items[+ii]; state.bumps[it.ex].step = +v; save(); render(); }));
+  $view.querySelectorAll("[data-boff]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.boff]; delete state.bumps[it.ex]; save(); render(); }));
+  $view.querySelectorAll("[data-bapply]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.bapply], bp = bumpPending(it); if (!bp) return;
+    if (bp.b.kind === "r") { it.sets.forEach((x, k) => { if (!x.done) { const ref = bp.ds[k] || bp.ds[bp.ds.length-1]; x.pr_ = (ref.r||0) + bp.b.step; if (x.pw === "" || x.pw === undefined) x.pw = ref.w || ""; delete x.r; } }); }
+    else it.sets.forEach(x => { if (!x.done) { x.pw = bp.to; if (x.w === undefined || x.w === bp.from) delete x.w; } });
+    it.bumpDone = true; delete state.bumps[it.ex]; save(); render(); buzz(15); toast(bp.b.kind === "r" ? "Reps subidas: "+bp.reps.join(" · ")+". ¡A por ello!" : "Peso subido a "+n1(bp.to)+" kg. ¡A por ello!"); }));
+  $view.querySelectorAll("[data-bskip]").forEach(b => b.addEventListener("click", () => { const it = a.items[+b.dataset.bskip]; it.bumpDone = true; it.bumpSkip = true; save(); render(); toast("Hoy no. Te lo vuelvo a recordar la próxima vez"); }));
   on("addEx", () => openPicker(e => { a.items.push({ex:e.id, name:e.name, type:e.type, rest:e.type==="cardio"?0:state.restDefault, target:"", sets:newSets(e, e.type==="cardio"?1:3, lastIn(e.id, a.routine))}); save(); render(); setTimeout(() => { const c = $view.querySelectorAll(".exc"); if (c.length) c[c.length-1].scrollIntoView({behavior:"smooth", block:"center"}); }, 50); }, () => {}));
   on("finish", openFinish); on("finish2", openFinish);
   on("discard", () => {
     $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">¿Descartar el entreno?</h2><p class="hint" style="margin:0 0 14px">Se perderán las series de este entreno. Tu historial no se toca.</p><div class="actions"><span class="grow"></span><button class="btn" type="button" id="no">Seguir entrenando</button><button class="btn danger solid" type="button" id="yes">Descartar</button></div></div></div>';
     document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
-    on("no", closeSheet); on("yes", () => { state.active = null; save(); closeSheet(); render(); toast("Entreno descartado"); });
+    on("no", closeSheet); on("yes", () => { Object.keys(state.bumps).forEach(k => { if (state.bumps[k].sid === a.id) delete state.bumps[k]; }); state.active = null; save(); closeSheet(); render(); toast("Entreno descartado"); });
   });
 }
 function openExMenu(ii){
@@ -1295,6 +1330,7 @@ function openFinish(){
   on("save", () => {
     const nt = document.getElementById("wnote").value.trim(); if (nt) w.note = nt;
     const G = state.weekGoal || 0, before = weekDays(monday(w.date));
+    w.items.forEach(i => { const b = state.bumps[i.ex], ai = a.items.find(x => x.ex === i.ex); if (b && b.sid !== w.id && !(ai && ai.bumpSkip)) delete state.bumps[i.ex]; });
     state.workouts.push(w); state.active = null; save(); closeSheet(); render(); celebrate(); buzz([40,70,40,70,160]);
     const after = weekDays(monday(w.date)), ws = weekStreak();
     if (G && before < G && after >= G) toast("¡Objetivo semanal cumplido! Racha: "+ws.cur+" semana"+(ws.cur>1?"s":""));
@@ -1631,8 +1667,8 @@ function plannedBanner(d){
   const f = planIfFollowed(d);
   return '<div class="planb"><span><b>Menú previsto</b>Si sigues el plan: <strong>'+n0(f.kcal)+' kcal · '+n0(f.p)+' g P</strong><small>'+left.length+' plato'+(left.length===1?'':'s')+' por confirmar</small></span><button type="button" class="btn primary" id="planAll">Añadir todo</button></div>';
 }
-const plannedRows = (d, m) => plannedLeft(d, m).map(x => { const t = comboSum(x.c); return '<div class="fi plan"><span class="n"><b>'+esc(x.c.name)+'</b><small>Previsto · '+n0(t.kcal)+' kcal · P '+n0(t.p)+'</small></span><span class="pacts"><button type="button" class="pok" data-pok="'+d+'|'+esc(x.k)+'" aria-label="Comido">✓</button><button type="button" data-psw="'+d+'|'+esc(x.k)+'" aria-label="Cambiar por otra cosa">⇄</button><button type="button" data-pno="'+d+'|'+esc(x.k)+'" aria-label="Hoy no">✕</button></span></div>'; }).join("");
-const quickPlatos = (d, m) => { const pl = new Set(plannedFor(d, m).map(x => x.c.id)), done = new Set(((state.log[d]||{})[m]||[]).map(x => x.combo)); const cs = state.combos.filter(c => c.meal === m && !pl.has(c.id) && !done.has(c.id)).slice(0,4); return cs.length ? '<div class="qps">'+cs.map(c => '<button type="button" data-qp="'+m+'|'+c.id+'">+ '+esc(c.name)+' <small>'+n0(comboSum(c).kcal)+'</small></button>').join("")+'</div>' : ""; };
+const plannedRows = (d, m) => plannedLeft(d, m).map(x => { const t = comboSum(x.c); return '<div class="fi plan"><span class="n"><b>'+esc(x.c.name)+'</b><small>Previsto · '+(x.c.solo && x.c.qty ? esc(x.c.qty)+' · ' : '')+n0(t.kcal)+' kcal · P '+n0(t.p)+'</small></span><span class="pacts"><button type="button" class="pok" data-pok="'+d+'|'+esc(x.k)+'" aria-label="Comido">✓</button><button type="button" data-psw="'+d+'|'+esc(x.k)+'" aria-label="Cambiar por otra cosa">⇄</button><button type="button" data-pno="'+d+'|'+esc(x.k)+'" aria-label="Hoy no">✕</button></span></div>'; }).join("");
+const quickPlatos = (d, m) => { const pl = new Set(plannedFor(d, m).map(x => x.c.id)), done = new Set(((state.log[d]||{})[m]||[]).map(x => x.combo)); const cs = state.combos.filter(c => !c.solo && c.meal === m && !pl.has(c.id) && !done.has(c.id)).slice(0,4); return cs.length ? '<div class="qps">'+cs.map(c => '<button type="button" data-qp="'+m+'|'+c.id+'">+ '+esc(c.name)+' <small>'+n0(comboSum(c).kcal)+'</small></button>').join("")+'</div>' : ""; };
 function confirmPlanned(d, key, quiet){
   const [m, , id] = key.split("|"); if (!comboOf(id)) return;
   pmark(d)[key] = "ok"; addCombo(d, m, id, true);
@@ -1720,7 +1756,7 @@ function openPlato(c, meal0, onDone, onBack){
   draw();
 }
 function openPlatos(){
-  const list = state.combos.slice().sort((a,b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.name.localeCompare(b.name,"es"));
+  const list = state.combos.filter(c => !c.solo).sort((a,b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.name.localeCompare(b.name,"es"));
   $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Mis platos</h2>'
     +'<p class="hint" style="margin:-8px 0 10px">Platos completos con sus cantidades. Se añaden de un toque en cada comida y en tu menú semanal.</p>'
     +(list.length ? '<div class="flist" style="max-height:52vh">'+list.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pe="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.meal?c.meal+' · ':'')+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' · H '+n0(t.c)+' · G '+n0(t.f)+'</span></button>'; }).join("")+'</div>' : '<div class="empty"><b>Aún no tienes platos</b>Crea tu primer plato, por ejemplo tu bowl de desayuno.</div>')
@@ -1745,10 +1781,10 @@ function renderPlan(){
     nav:(wk!==cur?'<button class="pill" type="button" id="wNow">Esta</button>':'')+'<button class="icbtn" type="button" id="wPrev" aria-label="Semana anterior">'+AL+'</button><button class="icbtn" type="button" id="wNext" aria-label="Semana siguiente">'+AR+'</button>',
     sub: fd.length ? 'Media prevista: <b>'+n0(avgK)+'</b> kcal al día' : 'Planifica la semana: es solo orientativo'});
   h += dietToggle();
-  if (!has) h += '<div class="planb" style="margin-top:12px"><span><b>Semana vacía</b>'+(prevHas ? 'Empieza con el menú de la semana anterior y retócalo.' : 'Toca una casilla para poner platos.')+'</span>'+(prevHas?'<button type="button" class="btn primary" id="wCopy">Copiar la semana pasada</button>':'')+'</span></div>';
+  if (!has) h += '<div class="planb" style="margin-top:12px"><span><b>Semana vacía</b>'+(prevHas ? 'Empieza con el menú de la semana anterior y retócalo.' : 'Toca una casilla para poner platos o productos sueltos.')+'</span>'+(prevHas?'<button type="button" class="btn primary" id="wCopy">Copiar la semana pasada</button>':'')+'</span></div>';
   h += '<div class="pgrid-wrap"><div class="pgrid" role="grid" aria-label="Menú de la semana">'
     + '<div class="pc hd corner"></div>' + days.map((d,i) => '<button type="button" class="pc hd'+(d===td?' today':'')+((P.train||{})[i]?' trn':'')+'" data-pday="'+d+'"><b>'+DAY3[i]+'</b><span>'+parse(d).getDate()+'</span>'+((P.train||{})[i]?'<i>entreno</i>':'')+'</button>').join("")
-    + MEALS.map(m => '<div class="pc ml">'+SV(MEAL_ICO[m],1.9)+'<span>'+MEAL_S[m]+'</span></div>' + days.map(d => { const cs = (dayPlan(d)[m]||[]).map(comboOf).filter(Boolean); return '<button type="button" class="pc cell'+(d===td?' today':'')+(cs.length?'':' empty')+'" data-cell="'+d+'|'+m+'" aria-label="'+m+' del '+shortDate(d)+'">'+(cs.length ? cs.map(c => '<span class="pl">'+esc(c.name)+'</span>').join("") : '<span class="plus">+</span>')+'</button>'; }).join("")).join("")
+    + MEALS.map(m => '<div class="pc ml">'+SV(MEAL_ICO[m],1.9)+'<span>'+MEAL_S[m]+'</span></div>' + days.map(d => { const cs = (dayPlan(d)[m]||[]).map(comboOf).filter(Boolean); return '<button type="button" class="pc cell'+(d===td?' today':'')+(cs.length?'':' empty')+'" data-cell="'+d+'|'+m+'" aria-label="'+m+' del '+shortDate(d)+'">'+(cs.length ? cs.map(c => '<span class="pl'+(c.solo?' solo':'')+'">'+esc(c.name)+'</span>').join("") : '<span class="plus">+</span>')+'</button>'; }).join("")).join("")
     + '<div class="pc ml tot"><span>kcal</span></div>' + days.map(d => { const t = planTotalsD(d), G = goalsFor(d); return '<div class="pc tot'+fitCls(t.kcal, G.kcal)+(d===td?' today':'')+'">'+(t.kcal?n0(t.kcal):'—')+'</div>'; }).join("")
     + '<div class="pc ml tot"><span>Prot.</span></div>' + days.map(d => { const t = planTotalsD(d), G = goalsFor(d); return '<div class="pc tot sm'+fitCls(t.p, G.p)+(d===td?' today':'')+'">'+(t.p?n0(t.p)+' g':'—')+'</div>'; }).join("")
     + '</div></div>'
@@ -1766,8 +1802,8 @@ function cellSheet(d, m){
   const dd = dayPlan(d, true), list = (dd[m] = dd[m] || []);
   const t = sumItems(list.map(comboOf).filter(Boolean).flatMap(c => c.items));
   $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">'+m+' · '+cap(DIAS[parse(d).getDay()])+' '+parse(d).getDate()+'</h2>'
-    + (list.length ? '<div class="panel" style="padding:4px 12px">'+list.map((id,i) => { const c = comboOf(id); if (!c) return ''; const s = comboSum(c); return '<div class="fi"><span class="n"><b>'+esc(c.name)+'</b><small>P '+n0(s.p)+' · H '+n0(s.c)+' · G '+n0(s.f)+'</small></span><span class="k">'+n0(s.kcal)+'</span><button type="button" class="px" data-cx="'+i+'" aria-label="Quitar">×</button></div>'; }).join("")+'</div><p class="hint">Total: '+n0(t.kcal)+' kcal · '+n0(t.p)+' g de proteína</p>' : '<p class="hint">Todavía no hay nada previsto.</p>')
-    + '<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="cAdd">+ Añadir plato</button><span class="grow"></span><button class="btn" type="button" id="cOk">Listo</button></div></div></div>';
+    + (list.length ? '<div class="panel" style="padding:4px 12px">'+list.map((id,i) => { const c = comboOf(id); if (!c) return ''; const s = comboSum(c); return '<div class="fi"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.solo && c.qty ? esc(c.qty)+' · ' : '')+'P '+n0(s.p)+' · H '+n0(s.c)+' · G '+n0(s.f)+'</small></span><span class="k">'+n0(s.kcal)+'</span><button type="button" class="px" data-cx="'+i+'" aria-label="Quitar">×</button></div>'; }).join("")+'</div><p class="hint">Total: '+n0(t.kcal)+' kcal · '+n0(t.p)+' g de proteína</p>' : '<p class="hint">Todavía no hay nada previsto.</p>')
+    + '<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="cAdd">+ Añadir plato o producto</button><span class="grow"></span><button class="btn" type="button" id="cOk">Listo</button></div></div></div>';
   document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") { closeSheet(); render(); } });
   on("cOk", () => { closeSheet(); render(); });
   document.querySelectorAll("[data-cx]").forEach(b => b.addEventListener("click", () => { list.splice(+b.dataset.cx,1); save(); cellSheet(d, m); }));
@@ -1793,15 +1829,56 @@ function daySheet(d){
     if (tr && !(state.goalsT && state.goalsT.kcal)) setTimeout(() => toast("Puedes poner objetivos de días de entreno en Ajustes"), 2700);
   });
 }
+function soloQty(f, g){ return f.u && f.ug && Math.abs(g/f.ug - Math.round(g/f.ug)) < .01 && Math.round(g/f.ug) >= 1 ? Math.round(g/f.ug)+' '+f.u+(Math.round(g/f.ug)>1?(/[aeiouáéó]$/.test(f.u)?"s":"es"):"") : n0(g)+' g'; }
+function soloCombo(f, g){
+  const ex = state.combos.find(c => c.solo && c.items.length === 1 && c.items[0].food === f.id && Math.abs(c.items[0].g - g) < .5);
+  if (ex) return ex;
+  const c = {id:uid(), solo:true, name:f.name, qty:soloQty(f, g), meal:"", items:[calcItem({food:f.id, name:f.name, g})]};
+  state.combos.push(c); save(); return c;
+}
+const comboLabel = c => esc(c.name)+(c.solo && c.qty ? ' <small class="sq">'+esc(c.qty)+'</small>' : '');
 function pickPlato(meal, onPick, onBack){
-  const list = state.combos.slice().sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es"));
-  $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Plato para '+meal.toLowerCase()+'</h2>'
-    +(list.length ? '<div class="flist" style="max-height:52vh">'+list.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pk="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.meal?c.meal+' · ':'')+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' g</span></button>'; }).join("")+'</div>' : '<div class="empty"><b>Aún no tienes platos</b>Crea el primero y lo podrás usar en todo el menú.</div>')
-    +'<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="pknew">+ Nuevo plato</button><span class="grow"></span><button class="btn" type="button" id="pkc">Volver</button></div></div></div>';
+  let q = "";
+  const dishes = () => state.combos.filter(c => !c.solo && (!q || norm(c.name).includes(norm(q)))).sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es"));
+  const solos = () => state.combos.filter(c => c.solo && foodOf(c.items[0].food) && (!q || norm(c.name).includes(norm(q)))).slice(-8).reverse();
+  const foods = () => q ? state.foods.filter(f => norm(f.name).includes(norm(q))).sort((a,b) => a.name.localeCompare(b.name,"es")).slice(0,12) : [];
+  const draw = () => {
+    const D = dishes(), S = solos(), F = foods();
+    let h = '';
+    if (D.length) h += '<div class="pkh">Platos</div>'+D.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pk="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+(c.meal?c.meal+' · ':'')+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' g</span></button>'; }).join("");
+    if (S.length) h += '<div class="pkh">Sueltos que ya has usado</div>'+S.map(c => { const t = comboSum(c); return '<button type="button" class="fl" data-pk="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+esc(c.qty||"")+'</small></span><span class="k">'+n0(t.kcal)+' kcal<br>P '+n0(t.p)+' g</span></button>'; }).join("");
+    if (F.length) h += '<div class="pkh">Productos sueltos</div>'+F.map(f => '<button type="button" class="fl" data-sf="'+f.id+'"><span class="n"><b>'+esc(f.name)+'</b><small>'+esc(f.cat||"")+(f.u?' · 1 '+esc(f.u)+' = '+f.ug+' g':'')+'</small></span><span class="k">'+n0(f.kcal)+' kcal<br>/ 100 g</span></button>').join("");
+    if (!h) h = q ? '<p class="hint">No encuentro «'+esc(q)+'». Puedes crearlo abajo.</p>' : '<div class="empty"><b>Aún no tienes platos</b>Busca arriba un producto suelto (manzana, yogur…) o crea un plato.</div>';
+    document.getElementById("pkl").innerHTML = h;
+    document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => onPick(b.dataset.pk)));
+    document.querySelectorAll("[data-sf]").forEach(b => b.addEventListener("click", () => soloAmount(foodOf(b.dataset.sf))));
+  };
+  const soloAmount = f => {
+    const hasU = f.u && f.ug; let g = hasU ? f.ug : 100;
+    $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">'+esc(f.name)+'</h2>'
+      +'<label class="amt" for="grams"><input id="grams" inputmode="decimal" autocomplete="off" value="'+n1(g).replace(/\./g,"")+'" aria-label="Cantidad en gramos"><span>g</span></label>'
+      +'<div class="qbtns">'+(hasU ? [1,2,3].map(n => '<button type="button" data-q="'+(f.ug*n)+'">'+n+' '+esc(f.u)+(n>1?(/[aeiouáéó]$/.test(f.u)?"s":"es"):"")+'</button>').join("") : '')+[50,100,150,200].map(v => '<button type="button" data-q="'+v+'">'+v+' g</button>').join("")+'</div>'
+      +'<div class="preview" id="prev"></div>'
+      +'<div class="actions"><button class="btn" type="button" id="sBack">Volver</button><span class="grow"></span><button class="btn primary" type="submit">Añadir al menú</button></div></form></div>';
+    const inp = document.getElementById("grams");
+    const pv = () => { const p = portion(f, g); document.getElementById("prev").innerHTML = '<div><b>'+n0(p.kcal)+'</b><small>kcal</small></div><div><b>'+n1(p.p)+'</b><small>Prot.</small></div><div><b>'+n1(p.c)+'</b><small>Hidr.</small></div><div><b>'+n1(p.f)+'</b><small>Grasa</small></div>'; };
+    inp.addEventListener("input", () => { g = num(inp.value); pv(); });
+    document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { g = +b.dataset.q; inp.value = n1(g).replace(/\./g,""); pv(); }));
+    document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+    on("sBack", () => pickPlato(meal, onPick, onBack));
+    document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); if (!(g > 0)) { toast("Escribe una cantidad mayor que cero"); inp.focus(); return; } onPick(soloCombo(f, g).id); });
+    pv();
+  };
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Añadir a '+meal.toLowerCase()+'</h2>'
+    +'<input class="srch" type="search" id="pkq" placeholder="Busca un plato o un producto: manzana, yogur…" autocomplete="off" aria-label="Buscar plato o producto">'
+    +'<div class="flist" id="pkl" style="max-height:50vh"></div>'
+    +'<div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="pknew">+ Nuevo plato</button><button class="btn" type="button" id="pkfood">Crear alimento</button><span class="grow"></span><button class="btn" type="button" id="pkc">Volver</button></div></div></div>';
   document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+  document.getElementById("pkq").addEventListener("input", e => { q = e.target.value; draw(); });
   on("pkc", () => onBack ? onBack() : closeSheet());
   on("pknew", () => openPlato(null, meal, c => onPick(c.id), () => pickPlato(meal, onPick, onBack)));
-  document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => onPick(b.dataset.pk)));
+  on("pkfood", () => openFood(null, document.getElementById("pkq").value, f => soloAmount(f), () => pickPlato(meal, onPick, onBack)));
+  draw();
 }
 
 function renderDiet(){
@@ -1867,7 +1944,7 @@ function openAddFood(d, meal){
       const r = recent();
       body = r.length ? r.map(z => '<button type="button" class="fl" data-f="'+z.f.id+'" data-g="'+z.g+'"><span class="n"><b>'+esc(z.f.name)+'</b><small>Última vez '+n0(z.g)+' g</small></span><span class="k">'+n0(z.f.kcal*z.g/100)+' kcal</span></button>').join("") : '<p class="hint">Aquí aparecerán los alimentos que uses. Busca uno arriba o mira la lista completa.</p>';
     } else {
-      body = state.combos.length ? state.combos.slice().sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es")).map(c => { const s = sumItems(c.items); return '<button type="button" class="fl" data-combo="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(s.kcal)+' kcal<br>P '+n0(s.p)+' g</span></button>'; }).join("") : '<p class="hint">Todavía no tienes comidas guardadas. En cada comida del día tienes «Guardar como comida».</p>';
+      body = state.combos.some(c => !c.solo) ? state.combos.filter(c => !c.solo).sort((a,b) => (b.meal===meal) - (a.meal===meal) || a.name.localeCompare(b.name,"es")).map(c => { const s = sumItems(c.items); return '<button type="button" class="fl" data-combo="'+c.id+'"><span class="n"><b>'+esc(c.name)+'</b><small>'+c.items.map(x => esc(x.name)).join(", ")+'</small></span><span class="k">'+n0(s.kcal)+' kcal<br>P '+n0(s.p)+' g</span></button>'; }).join("") : '<p class="hint">Todavía no tienes comidas guardadas. En cada comida del día tienes «Guardar como comida».</p>';
     }
     document.getElementById("flist").innerHTML = body;
     document.querySelectorAll(".tabs2 button").forEach(b => b.setAttribute("aria-pressed", String(!q && b.dataset.t === tab)));
@@ -2084,7 +2161,7 @@ function renderSettings(){
     +'<div class="card"><h2>Alimentos</h2><p>'+state.foods.length+' alimentos. Los valores de la lista base son aproximados: puedes corregirlos con los de tus etiquetas.</p>'
     +'<input class="srch" type="search" id="fq" placeholder="Buscar para editar" value="'+esc(foodQ)+'" aria-label="Buscar alimento"><div class="flist" id="fl" style="max-height:320px"></div>'
     +'<div class="row" style="margin-top:10px"><button class="btn" type="button" id="newFood">Crear alimento</button><button class="btn" type="button" id="newRecipe2">Crear receta</button></div></div>'
-    +'<div class="card"><h2>Mis comidas</h2>'+(state.combos.length ? state.combos.map(c => '<div class="ordr"><span class="n">'+esc(c.name)+'<small>'+n0(sumItems(c.items).kcal)+' kcal · '+c.items.length+' alimentos</small></span><button type="button" class="btn" data-delc="'+c.id+'">Borrar</button></div>').join("") : '<p style="margin:0">Guarda una comida desde la pestaña Dieta con «Guardar como comida».</p>')+'</div>'
+    +'<div class="card"><h2>Mis comidas</h2>'+(state.combos.some(c => !c.solo) ? state.combos.filter(c => !c.solo).map(c => '<div class="ordr"><span class="n">'+esc(c.name)+'<small>'+n0(sumItems(c.items).kcal)+' kcal · '+c.items.length+' alimentos</small></span><button type="button" class="btn" data-delc="'+c.id+'">Borrar</button></div>').join("") : '<p style="margin:0">Guarda una comida desde la pestaña Dieta con «Guardar como comida».</p>')+'</div>'
     +'<div class="card"><h2>Guardar una copia</h2><p>Descarga una copia o copia los datos para guardarlos en un lugar privado.</p>'
     +'<div class="row"><button class="btn primary" type="button" id="dl">Descargar copia</button><button class="btn" type="button" id="cp">Copiar datos</button></div>'
     +'<div class="backup-when">'+lbTxt+'</div><textarea class="data" id="exportBox" readonly hidden aria-label="Datos exportados"></textarea></div>'
