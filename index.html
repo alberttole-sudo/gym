@@ -834,15 +834,15 @@ body[data-tod="night"] .hero{background-image:radial-gradient(circle at 86% 0%,r
 .sdone{position:absolute;top:-4px;right:-3px;width:15px;height:15px;border-radius:50%;background:var(--hero-gold);color:#0F1E3D;font-style:normal;font-size:9px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--hero-bg)}
 .sn{min-height:16px;display:flex;align-items:flex-start;justify-content:center}.sn span{font-family:var(--f-ui);font-size:8px;font-weight:700;line-height:1.15;color:var(--hero-gold);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
 .ssep{grid-column:1/-1;height:1px;background:rgba(255,255,255,.1);margin:3px 2px}
-.sm{position:relative;min-height:40px;border-radius:10px!important;display:flex;align-items:center;justify-content:center;padding:3px 2px!important}
-.sm span{font-family:var(--f-ui);font-size:8.3px;font-weight:600;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
-.sm.plan{background:rgba(255,255,255,.11)!important;color:var(--hero-ink)!important}
-.sm.done{background:rgba(255,255,255,.2)!important}
-.sm.free{background:linear-gradient(160deg,#E8C57F,#C9A35E)!important;color:#1F1606!important}
-.sm.miss{opacity:.45}
+.smc{position:relative;min-height:40px;border-radius:10px!important;display:flex;align-items:center;justify-content:center;padding:3px 2px!important}
+.smc span{font-family:var(--f-ui);font-size:8.3px;font-weight:600;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.smc.plan{background:rgba(255,255,255,.11)!important;color:var(--hero-ink)!important}
+.smc.done{background:rgba(255,255,255,.2)!important}
+.smc.free{background:linear-gradient(160deg,#E8C57F,#C9A35E)!important;color:#1F1606!important}
+.smc.miss{opacity:.45}
 .smk{position:absolute;top:2px;right:3px;font-style:normal;font-size:8px;font-weight:800;color:var(--hero-gold);line-height:1}
-.sm.free .smk{color:#5A4214}
-.sm.none i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18)}
+.smc.free .smk{color:#5A4214}
+.smc.none i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18)}
 .sk{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:2px!important}
 .sk .skb{position:relative;width:12px;height:30px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.sk .skb i{position:absolute;left:0;right:0;bottom:0;border-radius:6px;background:var(--hero-muted)}
 .sk.ok .skb i{background:#6FCF97}.sk.under .skb i{background:var(--hero-gold)}.sk.over .skb i{background:#E5788C}
@@ -880,7 +880,7 @@ body[data-tod="night"] .hero{background-image:radial-gradient(circle at 86% 0%,r
 .sprs svg{width:15px;height:15px}.sprs b{font-weight:800;letter-spacing:.02em}
 .sgrid .sred{position:absolute;z-index:0;top:-6px;bottom:-4px;--w:calc((100% - 41px) / 7);left:calc(20px + 3px + var(--i) * (var(--w) + 3px) - 2px);width:calc(var(--w) + 4px);border-radius:13px;pointer-events:none;background:linear-gradient(180deg,rgba(226,194,122,.30),rgba(226,194,122,.08))}
 .sh small i{font-style:normal;color:var(--hero-gold);margin-right:1px}.sh.rd b{color:#F3DDA8}
-.sm.free{padding-top:11px!important}.sgl{position:absolute;top:2px;left:3px;width:9px;height:9px;color:#5A4214}.sgl svg{width:100%;height:100%}
+.smc.free{padding-top:11px!important}.sgl{position:absolute;top:2px;left:3px;width:9px;height:9px;color:#5A4214}.sgl svg{width:100%;height:100%}
 .sleg .lr{color:var(--gold);font-size:11px;background:none}
 @keyframes semIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 .sgrid > button{animation:semIn .38s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--d,0) * 55ms)}
@@ -2241,7 +2241,7 @@ function renderSemana(){
     + (anyNote ? '<span class="sl">'+SV(STAR,2)+'</span>' + D.map(x => '<button type="button" class="sn" data-sd="'+x.i+'"'+dd(x.i)+'>'+(x.note?'<span>'+esc(x.note)+'</span>':'')+'</button>').join("") : '')
     + '<div class="ssep"></div>'
     + MEALS.map(m => '<span class="sl" title="'+m+'">'+SV(MEAL_ICO[m],2)+'</span>' + D.map(x => { const z = x.meals[MEALS.indexOf(m)], lg = z.lg.length > 0;
-        return '<button type="button" class="sm'+(z.free?' free':z.cs.length?' plan':lg?' plan':' none')+(lg?' done':'')+(x.d<td && !lg && z.cs.length?' miss':'')+'" data-sd="'+x.i+'"'+dd(x.i)+' aria-label="'+m+' del '+shortDate(x.d)+'">'+(z.free?'<i class="sgl">'+SV(GLASS,2.2)+'</i>':'')+(z.names.length ? '<span>'+esc(z.names.join(" · "))+'</span>' : '<i></i>')+(lg?'<i class="smk">✓</i>':'')+'</button>'; }).join("")).join("")
+        return '<button type="button" class="smc'+(z.free?' free':z.cs.length?' plan':lg?' plan':' none')+(lg?' done':'')+(x.d<td && !lg && z.cs.length?' miss':'')+'" data-sd="'+x.i+'"'+dd(x.i)+' aria-label="'+m+' del '+shortDate(x.d)+'">'+(z.free?'<i class="sgl">'+SV(GLASS,2.2)+'</i>':'')+(z.names.length ? '<span>'+esc(z.names.join(" · "))+'</span>' : '<i></i>')+(lg?'<i class="smk">✓</i>':'')+'</button>'; }).join("")).join("")
     + '<div class="ssep"></div>'
     + '<span class="sl kc">kcal</span>' + D.map(x => { const k = x.t.kcal, g = x.G.kcal || 0, pc = g ? Math.min(115, k/g*100) : (k ? 70 : 0);
         return '<button type="button" class="sk'+fitCls(k, g)+'" data-sd="'+x.i+'"'+dd(x.i)+'><span class="skb"><i style="height:'+pc+'%"></i></span><small>'+(k ? kShort(k) : '–')+'</small></button>'; }).join("")
