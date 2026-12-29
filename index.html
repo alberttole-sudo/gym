@@ -890,6 +890,31 @@ body[data-tod="night"] .hero{background-image:radial-gradient(circle at 86% 0%,r
 .ach .apri{width:auto;height:auto;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:0}
 .ach .apri em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:99px;padding:2px 7px}
 .alts .amain{border-style:dashed;color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:none}
+.ssep.lab{height:auto;background:none;display:flex;align-items:center;gap:6px;margin:6px 2px 2px}
+.ssep.lab::before,.ssep.lab::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.ssep.lab span{font-family:var(--f-ui);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-muted)}
+.skhint{margin:8px 4px 0;font-family:var(--f-ui);font-size:11.5px;line-height:1.45;color:var(--muted)}.skhint b{color:var(--ink)}
+.skhint i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 4px 0 2px;vertical-align:0}
+.skhint i.ok{background:#6FCF97}.skhint i.un{background:var(--gold)}.skhint i.ov{background:#E5788C}
+.sk.real small{color:var(--hero-gold)}
+.sfr{padding-left:0!important}.sfr i{position:static!important;font-size:1em!important;line-height:inherit!important;opacity:1!important;color:var(--hero-gold);font-style:normal;margin:0 1px}
+.frta{width:100%;min-height:120px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.45;resize:vertical}
+.qimp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px dashed color-mix(in srgb,var(--gold) 60%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--surface));border-radius:14px;padding:11px 12px;margin:0 0 12px;color:var(--ink);font:inherit;cursor:pointer}
+.qimp .qi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--gold);color:#fff}.qimp .qi svg{width:18px;height:18px}
+.qimp b{display:block;font-family:var(--f-ui);font-size:14.5px}.qimp small{display:block;font-family:var(--f-ui);font-size:12px;color:var(--muted);line-height:1.3}
+.qimp .qa{margin-left:auto;font-size:22px;color:var(--muted)}
+.sqm{position:absolute;top:1px;left:4px;font-style:normal;font-size:10px;font-weight:700;color:var(--hero-muted)}
+.sgl.qb{color:var(--hero-gold)}
+.sleg .lq{background:none;color:var(--muted);font-size:12px;font-weight:700}
+.qtag{font-style:normal;color:var(--muted);margin-right:4px;font-weight:700}
+.qlink{display:block;width:100%;text-align:left;border:0;background:none;padding:2px 2px 10px;font-family:var(--f-ui);font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer}.qlink small{font-weight:500;color:var(--muted);font-size:12px}
+.qlink{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;border:1px dashed var(--line)!important;border-radius:12px;background:none;padding:8px 10px!important;margin:0 0 12px;cursor:pointer}
+.qlink i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;background:var(--accent-soft,rgba(27,47,94,.08));color:var(--accent)}
+.qlink b{display:block;font-family:var(--f-ui);font-size:13.5px;color:var(--ink)}.qlink small{display:block;font-family:var(--f-ui);font-size:11.5px;color:var(--muted);font-weight:500}
+.smc.quick{outline:1px dashed rgba(255,255,255,.45);outline-offset:-2px}
+.sqm{color:var(--hero-gold)!important;font-size:11px!important}
+.qtag{color:var(--gold)!important}
+.sleg .lq{color:var(--gold)!important}
 </style>
 </head>
 <body>
@@ -1431,7 +1456,7 @@ function renderGym(){
   if (!rs.length) h += '<div class="empty"><b>Crea tu primera rutina</b>Por ejemplo «Empuje», «Tirón» y «Pierna», con sus ejercicios, series y descansos.</div>';
   else h += '<div class="list">'+rs.map(r => {
     const lw = last.find(w => w.routine === r.id);
-    return '<div class="rtn" style="--c:'+r.color+'"><button type="button" class="tx" data-er="'+r.id+'"><b>'+esc(r.name)+'</b><span>'+r.items.length+' ejercicios · '+(lw ? 'última vez '+(lw.date===td?'hoy':shortDate(lw.date)) : 'sin hacer todavía')+'</span><span class="tags">'+[...new Set(r.items.map(x => exOf(x.ex).group))].map(g => '<i>'+g+'</i>').join("")+'</span></button><button type="button" class="go round" data-start="'+r.id+'" aria-label="Empezar '+esc(r.name)+'">'+PLAY+'</button></div>';
+    return '<div class="rtn" style="--c:'+rCol(r)+'"><button type="button" class="tx" data-er="'+r.id+'"><b>'+esc(r.name)+'</b><span>'+r.items.length+' ejercicios · '+(lw ? 'última vez '+(lw.date===td?'hoy':shortDate(lw.date)) : 'sin hacer todavía')+'</span><span class="tags">'+[...new Set(r.items.map(x => exOf(x.ex).group))].map(g => '<i>'+g+'</i>').join("")+'</span></button><button type="button" class="go round" data-start="'+r.id+'" aria-label="Empezar '+esc(r.name)+'">'+PLAY+'</button></div>';
   }).join("")+'</div>';
   h += '<div class="row" style="margin-top:10px"><button class="btn" type="button" id="free">Entreno libre</button><button class="btn" type="button" id="act">Otra actividad</button></div><p class="hint" style="margin-top:8px">Correr fuera, yoga, una clase… también cuentan para tu objetivo semanal.</p>';
   h += '<div class="section-t"><span>Últimos entrenos</span><small>'+state.workouts.length+' en total</small></div>';
@@ -1448,7 +1473,7 @@ function wkRow(w){
   if (isAct(w)) { const a = actOf(w.act), d0 = parse(w.date); return '<button type="button" class="wkr" data-wk="'+w.id+'" style="--c:'+a.color+'"><span class="d">'+MES_C[d0.getMonth()]+'<b>'+d0.getDate()+'</b></span><span class="n"><b>'+esc(a.name)+'</b><small>'+dur(w.end-w.start)+(w.km?' · '+n1(w.km)+' km':'')+(w.kcal?' · '+n0(w.kcal)+' kcal':'')+(w.note?' · «'+esc(w.note)+'»':'')+'</small></span><span class="dot"></span></button>'; }
   const d = parse(w.date), sets = w.items.reduce((s,i) => s+doneSets(i).length, 0), pr = prCount(w);
   const maxV = Math.max(1, ...state.workouts.filter(x => !isAct(x)).slice(-40).map(volume)), r = state.routines.find(x => x.id === w.routine);
-  return '<button type="button" class="wkr" data-wk="'+w.id+'" style="--c:'+(r ? r.color : 'var(--accent)')+'"><span class="d">'+MES_C[d.getMonth()]+'<b>'+d.getDate()+'</b></span><span class="n"><b>'+esc(w.rname||"Entreno libre")+'</b><small>'+dur(w.end-w.start)+' · '+sets+' series · '+n0(volume(w))+' kg movidos</small><span class="vb" aria-hidden="true"><i style="width:'+Math.min(100, volume(w)/maxV*100)+'%"></i></span></span>'+(pr?'<span class="pr">'+pr+' récord'+(pr>1?'s':'')+'</span>':'')+'</button>';
+  return '<button type="button" class="wkr" data-wk="'+w.id+'" style="--c:'+rCol(r)+'"><span class="d">'+MES_C[d.getMonth()]+'<b>'+d.getDate()+'</b></span><span class="n"><b>'+esc(w.rname||"Entreno libre")+'</b><small>'+dur(w.end-w.start)+' · '+sets+' series · '+n0(volume(w))+' kg movidos</small><span class="vb" aria-hidden="true"><i style="width:'+Math.min(100, volume(w)/maxV*100)+'%"></i></span></span>'+(pr?'<span class="pr">'+pr+' récord'+(pr>1?'s':'')+'</span>':'')+'</button>';
 }
 function bindWkRows(){ $view.querySelectorAll("[data-wk]").forEach(b => b.addEventListener("click", () => openWorkoutView(state.workouts.find(w => w.id === b.dataset.wk)))); }
 
@@ -1802,6 +1827,9 @@ function lineChart(pts, opt){
 }
 
 /* ---------- vista Progreso ---------- */
+/* colores de rutina para mostrar: si dos rutinas comparten color, la segunda toma otro libre (sin tocar tus datos) */
+function rColMap(){ const m = {}, used = new Set(); state.routines.forEach(r => { let c = r.color || COLORS[0]; if (used.has(c)) c = COLORS.find(x => !used.has(x)) || c; used.add(c); m[r.id] = c; }); return m; }
+const rCol = r => r ? (rColMap()[r.id] || r.color) : 'var(--accent)';
 function renderProgress(){
   const td = today(), ws = state.workouts.slice().sort((a,b) => b.start - a.start);
   const m = progMonth, mi = +m.slice(5)-1, first = m+"-01", last = lastDayOf(m), offset = wd(first);
@@ -1825,11 +1853,11 @@ function renderProgress(){
   h += exampleBanner();
   /* calendario */
   let cal = '<div class="cal">'+WD.map(w => '<div class="wdh">'+w+'</div>').join("")+'<div></div>'.repeat(offset);
-  for (let i=1;i<=last;i++){ const d = m+"-"+pad(i), dw = state.workouts.filter(w => w.date === d).sort((a,b) => isAct(a) - isAct(b)); if (dw.length) { const r = state.routines.find(x => x.id === dw[0].routine), col = isAct(dw[0]) ? actOf(dw[0].act).color : r ? r.color : 'var(--accent)'; cal += '<button type="button" class="cd gymd'+(d===td?' today':'')+'" style="--c:'+col+'" data-wk="'+dw[0].id+'" aria-label="'+longDate(d)+': '+esc(dw.map(w => w.rname).join(', '))+'">'+i+'</button>'; } else cal += '<span class="cd'+(d>td?' fut':'')+(d===td?' today':'')+'">'+i+'</span>'; }
+  for (let i=1;i<=last;i++){ const d = m+"-"+pad(i), dw = state.workouts.filter(w => w.date === d).sort((a,b) => isAct(a) - isAct(b)); if (dw.length) { const r = state.routines.find(x => x.id === dw[0].routine), col = isAct(dw[0]) ? actOf(dw[0].act).color : rCol(r); cal += '<button type="button" class="cd gymd'+(d===td?' today':'')+'" style="--c:'+col+'" data-wk="'+dw[0].id+'" aria-label="'+longDate(d)+': '+esc(dw.map(w => w.rname).join(', '))+'">'+i+'</button>'; } else cal += '<span class="cd'+(d>td?' fut':'')+(d===td?' today':'')+'">'+i+'</span>'; }
   cal += '</div>';
   const nMonth = new Set(state.workouts.filter(w => ym(w.date) === m).map(w => w.date)).size;
   const mws = state.workouts.filter(w => ym(w.date) === m), usedR = [...new Set(mws.filter(w => !isAct(w)).map(w => w.routine))], usedA = [...new Set(mws.filter(isAct).map(w => w.act))];
-  const legend = '<div class="legend">'+usedR.map(id => { const r = state.routines.find(x => x.id === id); return '<span><i style="--c:'+(r?r.color:'var(--accent)')+'"></i>'+esc(r?r.name:'Entreno libre')+'</span>'; }).join("")+usedA.map(id => { const a = actOf(id); return '<span><i style="--c:'+a.color+'"></i>'+esc(a.name)+'</span>'; }).join("")+'</div>';
+  const legend = '<div class="legend">'+usedR.map(id => { const r = state.routines.find(x => x.id === id); return '<span><i style="--c:'+rCol(r)+'"></i>'+esc(r?r.name:'Entreno libre')+'</span>'; }).join("")+usedA.map(id => { const a = actOf(id); return '<span><i style="--c:'+a.color+'"></i>'+esc(a.name)+'</span>'; }).join("")+'</div>';
   const wsk = weekStreak(), G = state.weekGoal || 0;
   h += '<div class="section-t"><span>Días de entreno</span><small>'+nMonth+' día'+(nMonth===1?'':'s')+' en '+MESES[mi]+'</small></div><div class="panel"><div class="mhead"><h3>'+MESES[mi]+' '+m.slice(0,4)+'</h3><button class="icbtn" type="button" id="pPrev" aria-label="Mes anterior">'+AL+'</button><button class="icbtn" type="button" id="pNext" aria-label="Mes siguiente">'+AR+'</button></div>'+cal+legend+'<p class="hint" style="margin-top:8px">Toca un día para ver ese entreno.</p></div>';
   if (G) h += '<div class="tiles"><div class="hl"><small>Racha semanal</small><b>'+wsk.cur+'<span>'+(wsk.cur===1?'semana':'semanas')+'</span></b></div><div><small>Mejor racha</small><b>'+wsk.best+'<span>'+(wsk.best===1?'semana':'semanas')+'</span></b></div></div><p class="hint">Cuenta las semanas seguidas en las que entrenas al menos '+G+' días. La semana en curso no rompe la racha hasta que termina.</p>';
@@ -2087,13 +2115,13 @@ function actIcon(a){ const k = (a.id || "")+" "+(a.name || ""), m = k.toLowerCas
 function gymInfo(v){
   if (!v) return null; if (v === "otra") return {name:"Otra actividad", short:"Otra", color:"#B48CD2", ic:ACT_IC.otra};
   if (typeof v === "string" && v.startsWith("act:")) { const a = actOf(v.slice(4)); return {name:a.name, short:a.name, color:a.color, act:a, ic:actIcon(a)}; }
-  const r = state.routines.find(x => x.id === v); if (r) return {name:r.name, short:r.name, color:r.color || "var(--gold)", r, ic:GYM_IC};
+  const r = state.routines.find(x => x.id === v); if (r) return {name:r.name, short:r.name, color:rCol(r), r, ic:GYM_IC};
   return {name:"Entreno", short:"Entreno", color:"var(--gold)", ic:GYM_IC};
 }
 function ensureTrain(wk){ const P = weekPlan(wk, true); if (!P.train) { P.train = {}; for (let i = 0; i < 7; i++) { const v = gymOf(wk, i); if (v) P.train[i] = v; } } return P; }
 function gymSheet(wk, i){
   const P = ensureTrain(wk); P.tnote = P.tnote || {}; let sel = P.train[i] || "";
-  const d = addDays(wk, i), opts = state.routines.map(r => [r.id, r.name, r.color || "var(--gold)"]), sports = state.acts.map(a => ["act:"+a.id, a.name, a.color]).concat(sel === "otra" ? [["otra","Otra actividad","#B48CD2"]] : []);
+  const d = addDays(wk, i), opts = state.routines.map(r => [r.id, r.name, rCol(r)]), sports = state.acts.map(a => ["act:"+a.id, a.name, a.color]).concat(sel === "otra" ? [["otra","Otra actividad","#B48CD2"]] : []);
   const chip = ([k,n,c]) => '<button type="button" class="gch" data-gk="'+k+'" aria-pressed="'+(sel===k)+'" style="--c:'+c+'"><i></i>'+esc(n)+'</button>';
   $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Gym · '+cap(DIAS[parse(d).getDay()])+' '+parse(d).getDate()+'</h2>'
     + '<p class="hint" style="margin:-6px 0 12px">'+(gymTipoOn() ? 'Viene con tu semana tipo. Cambia solo lo que sea distinto.' : 'Elige qué toca ese día. Si guardas una semana tipo, las semanas nuevas vendrán rellenas.')+'</p>'
@@ -2165,8 +2193,12 @@ const kShort = k => k >= 10000 ? Math.round(k/1000)+"k" : n0(k);
 function semDay(wk, i){
   const d = addDays(wk, i), P = weekPlan(wk), g = gymInfo(gymOf(wk, i)), wo = state.workouts.filter(w => w.date === d);
   const meals = MEALS.map(m => { const cs = (dayPlan(d)[m]||[]).map(comboOf).filter(Boolean), lg = ((state.log[d]||{})[m]||[]);
-    return {m, cs, lg, free: cs.some(c => c.free), names: cs.length ? cs.map(c => c.name) : lg.length ? [...new Set(lg.map(x => x.name))] : []}; });
-  return {d, i, g, note:(P.tnote||{})[i] || "", wo, done: wo.length > 0, meals, t: planTotalsD(d), G: goalsFor(d)};
+    /* lo apuntado en el diario manda sobre lo planificado */
+    if (lg.length) { const seen = new Set(), nm = []; let fr = false; const qk = lg.some(x => x.quick); lg.forEach(x => { if (x.combo) { if (seen.has(x.combo)) return; seen.add(x.combo); const c = comboOf(x.combo); if (c && c.free) fr = true; nm.push(c ? c.name : x.name); } else nm.push(x.name); });
+      return {m, cs, lg, free: fr, quick: qk && !fr, names: nm}; }
+    return {m, cs, lg, free: cs.some(c => c.free), names: cs.map(c => c.name)}; });
+  const real = MEALS.some(m => ((state.log[d]||{})[m]||[]).length);
+  return {d, i, g, note:(P.tnote||{})[i] || "", wo, done: wo.length > 0, meals, real, t: sumItems(meals.flatMap(z => z.lg.length ? z.lg : z.cs.flatMap(c => c.items))), G: goalsFor(d)};
 }
 const SEM_OK = ["Semana cumplida. Esto es constancia.","Objetivo hecho: el resto de la semana es premio.","Así se construye una racha.","Lo dijiste y lo hiciste.","Semana en el bolsillo."];
 const TROPHY = '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/>';
@@ -2193,7 +2225,8 @@ function renderSemana(){
   const G = state.weekGoal || 0, done = weekDays(wk), planned = D.filter(x => x.g).length, ws = weekStreak();
   const nMeals = D.reduce((s,x) => s + x.meals.filter(z => z.cs.length).length, 0);
   const goalW = G || planned, pctW = goalW ? Math.min(100, Math.round(done/goalW*100)) : 0, cumplida = !!G && done >= G;
-  const frase = cumplida ? SEM_OK[isoWeek(wk) % SEM_OK.length] : SEM_FR[(isoWeek(wk) + parse(wk).getFullYear()) % SEM_FR.length];
+  const FR = (state.semFr && state.semFr.length) ? state.semFr : SEM_FR, FOK = (state.semOk && state.semOk.length) ? state.semOk : SEM_OK;
+  const frase = cumplida ? FOK[isoWeek(wk) % FOK.length] : FR[(isoWeek(wk) + parse(wk).getFullYear()) % FR.length];
   /* comidas: previstas antes de empezar; cumplidas cuando ya ha pasado algo */
   const K = mealsKept(D, td), showKept = wk <= cur && K.tot > 0;
   /* comparación con la semana anterior: solo si es buena */
@@ -2207,7 +2240,7 @@ function renderSemana(){
   let h = hero({eyebrow:wk === cur ? lbl+' · semana '+isoWeek(wk) : lbl, cls:'gymh semh'+(cumplida?' semok':''), style:'--semp:'+(cumplida ? 1 : (pctW/100).toFixed(2)),
     title:parse(wk).getDate()+' <em>– '+shortDate(e)+'</em>',
     nav:(wk!==cur?'<button class="pill" type="button" id="sNow">Esta</button>':'')+'<button class="icbtn" type="button" id="sPrev" aria-label="Semana anterior">'+AL+'</button><button class="icbtn" type="button" id="sNext" aria-label="Semana siguiente">'+AR+'</button>',
-    sub:'<span class="sfr"><i aria-hidden="true">“</i>'+frase+'</span>',
+    sub:'<span class="sfr"><i aria-hidden="true">“</i>'+esc(frase)+'<i aria-hidden="true">”</i></span>',
     right: cumplida ? '<div class="sseal'+(pop?' pop':'')+'" role="img" aria-label="Semana cumplida"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sarc" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs><text textLength="224" lengthAdjust="spacing"><textPath href="#sarc" startOffset="0" textLength="224" lengthAdjust="spacing">SEMANA CUMPLIDA · SEMANA CUMPLIDA ·</textPath></text></svg><span>'+SV(STAR,1.8)+'</span></div>' : '',
     after:'<div class="sstats">'
       + tile(SV('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.6 2.5 3-.6-2.6-.5-5.5 0-8z"/>',2), ws.cur, ws.cur === 1 ? 'semana de racha' : 'semanas de racha')
@@ -2231,7 +2264,7 @@ function renderSemana(){
   if (prs.length) h += '<div class="sprs">'+prs.slice(0,3).map(r => '<span>'+SV(TROPHY,2)+'<b>Nuevo récord</b> '+esc(r.name)+' · '+(r.kind === "w" ? n1(r.w)+' kg' : r.r+' reps con '+n1(r.w)+' kg')+'</span>').join("")+(prs.length > 3 ? '<span class="more">'+SV(TROPHY,2)+'+'+(prs.length-3)+' récords más</span>' : '')+'</div>';
   /* día redondo: ya llegó, entreno hecho (o no tocaba) y todas sus comidas previstas registradas */
   const red = D.map(x => x.d <= td && (x.done || !x.g) && x.meals.some(z => z.cs.length || z.lg.length) && x.meals.every(z => !z.cs.length || z.lg.length) && (x.d < td || x.done || x.meals.every(z => z.lg.length || !z.cs.length) && x.meals.filter(z => z.cs.length).length >= 3));
-  const ti = D.findIndex(x => x.d === td), anyNote = D.some(x => x.note), anyPlan = planned || nMeals;
+  const ti = D.findIndex(x => x.d === td), anyNote = D.some(x => x.note), anyPlan = planned || nMeals || D.some(x => x.meals.some(z => z.lg.length));
   const dd = i => ' style="--d:'+i+'"';
   h += '<div class="sboard'+(anyPlan?'':' empty')+'" id="sBoard"><div class="sgrid">'
     + red.map((r,i) => r ? '<div class="sred" style="--i:'+i+'"></div>' : '').join("")
@@ -2241,15 +2274,16 @@ function renderSemana(){
     + (anyNote ? '<span class="sl">'+SV(STAR,2)+'</span>' + D.map(x => '<button type="button" class="sn" data-sd="'+x.i+'"'+dd(x.i)+'>'+(x.note?'<span>'+esc(x.note)+'</span>':'')+'</button>').join("") : '')
     + '<div class="ssep"></div>'
     + MEALS.map(m => '<span class="sl" title="'+m+'">'+SV(MEAL_ICO[m],2)+'</span>' + D.map(x => { const z = x.meals[MEALS.indexOf(m)], lg = z.lg.length > 0;
-        return '<button type="button" class="smc'+(z.free?' free':z.cs.length?' plan':lg?' plan':' none')+(lg?' done':'')+(x.d<td && !lg && z.cs.length?' miss':'')+'" data-sd="'+x.i+'"'+dd(x.i)+' aria-label="'+m+' del '+shortDate(x.d)+'">'+(z.free?'<i class="sgl">'+SV(GLASS,2.2)+'</i>':'')+(z.names.length ? '<span>'+esc(z.names.join(" · "))+'</span>' : '<i></i>')+(lg?'<i class="smk">✓</i>':'')+'</button>'; }).join("")).join("")
-    + '<div class="ssep"></div>'
-    + '<span class="sl kc">kcal</span>' + D.map(x => { const k = x.t.kcal, g = x.G.kcal || 0, pc = g ? Math.min(115, k/g*100) : (k ? 70 : 0);
-        return '<button type="button" class="sk'+fitCls(k, g)+'" data-sd="'+x.i+'"'+dd(x.i)+'><span class="skb"><i style="height:'+pc+'%"></i></span><small>'+(k ? kShort(k) : '–')+'</small></button>'; }).join("")
+        return '<button type="button" class="smc'+(z.quick?' quick':'')+(z.free?' free':z.cs.length?' plan':lg?' plan':' none')+(lg?' done':'')+(x.d<td && !lg && z.cs.length?' miss':'')+'" data-sd="'+x.i+'"'+dd(x.i)+' aria-label="'+m+' del '+shortDate(x.d)+'">'+(z.free?'<i class="sgl">'+SV(GLASS,2.2)+'</i>':z.quick?'<i class="sqm">≈</i>':'')+(z.names.length ? '<span>'+esc(z.names.join(" · "))+'</span>' : '<i></i>')+(lg?'<i class="smk">✓</i>':'')+'</button>'; }).join("")).join("")
+    + '<div class="ssep lab"><span>Kcal del día</span></div>'
+    + '<span class="sl">'+SV('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.6 2.5 3-.6-2.6-.5-5.5 0-8z"/>',2)+'</span>' + D.map(x => { const k = x.t.kcal, g = x.G.kcal || 0, pc = g ? Math.min(115, k/g*100) : (k ? 70 : 0);
+        return '<button type="button" class="sk'+fitCls(k, g)+(x.real?' real':'')+'" data-sd="'+x.i+'"'+dd(x.i)+'><span class="skb"><i style="height:'+pc+'%"></i></span><small>'+(k ? kShort(k) : '–')+'</small></button>'; }).join("")
     + '</div>'
     + (anyPlan ? '' : '<div class="sempty"><b>Semana sin planificar</b><span>Organízala en Dieta → Menú semanal y aquí la verás de un vistazo.</span><button class="btn primary" type="button" id="sPlan">Planificar</button></div>')
     + '</div>';
   const fd = D.filter(x => x.t.kcal > 0), avgK = fd.length ? fd.reduce((s,x) => s + x.t.kcal, 0)/fd.length : 0;
-  h += '<div class="sleg"><span><i class="lp"></i>Previsto</span><span><i class="ld">✓</i>Hecho</span><span><i class="lf"></i>Libre</span>'+(red.some(Boolean)?'<span><i class="lr">★</i>Día redondo</span>':'')+(avgK ? '<span class="grow"></span><span>Media <b>'+n0(avgK)+'</b> kcal</span>' : '')+'</div>';
+  h += '<div class="sleg"><span><i class="lp"></i>Previsto</span><span><i class="ld">✓</i>Hecho</span><span><i class="lf"></i>Libre</span><span><i class="lq">≈</i>Improvisado</span>'+(red.some(Boolean)?'<span><i class="lr">★</i>Día redondo</span>':'')+(avgK ? '<span class="grow"></span><span>Media <b>'+n0(avgK)+'</b> kcal</span>' : '')+'</div>'
+    + '<p class="skhint"><b>Comidas y kcal:</b> lo previsto en tu menú semanal; en cuanto apuntas algo en el diario, esa comida pasa a mostrar lo que de verdad comiste (y las kcal se recalculan, en dorado). La barra compara las kcal con tu objetivo: <i class="ok"></i>en objetivo · <i class="un"></i>te quedas corto · <i class="ov"></i>te pasas.</p>';
   if (anyNote) h += '<div class="sev">'+D.filter(x => x.note).map(x => '<button type="button" data-sd="'+x.i+'"><b>'+cap(DIAS[parse(x.d).getDay()]).slice(0,3)+' '+parse(x.d).getDate()+'</b>'+esc(x.note)+'</button>').join("")+'</div>';
   if (anyPlan) h += '<button class="btn sedit" type="button" id="sPlan">'+SV('<path d="M4 20h4L19 9l-4-4L4 16z"/>',2)+'Cambiar el plan en Dieta</button>';
   $view.innerHTML = h;
@@ -2273,7 +2307,7 @@ function semDaySheet(wk, i){
     + (x.note ? '<p class="sdn">★ '+esc(x.note)+'</p>' : '')
     + '<div class="sdg" style="--c:'+(x.g?x.g.color:'var(--muted)')+'"><span class="shi">'+SV(x.g?x.g.ic:MOON_IC,2)+'</span><span><b>'+(x.g ? esc(x.g.name) : 'Descanso')+'</b><small>'+(x.done ? 'Hecho ✓ · '+x.wo.map(w => esc(w.rname||'Entreno')).join(", ") : x.g ? (x.d < today() ? 'No se hizo' : 'Previsto') : 'Día de recuperar')+'</small></span></div>'
     + '<div class="panel" style="padding:4px 12px;margin-top:10px">'+x.meals.map(z => '<div class="fi"><span class="mi" style="width:22px;color:var(--muted)">'+SV(MEAL_ICO[z.m],1.9)+'</span><span class="n"><b>'+z.m+'</b><small>'+(z.names.length ? esc(z.names.join(" · ")) : 'Nada previsto')+'</small></span><span class="k">'+(z.lg.length ? '✓' : z.free ? '<span style="color:var(--gold)">libre</span>' : '')+'</span></div>').join("")+'</div>'
-    + '<p class="hint">Previsto: <b>'+n0(x.t.kcal)+'</b>'+(g.kcal?' de '+n0(g.kcal):'')+' kcal · '+n0(x.t.p)+' g de proteína'+(g === state.goalsT ? ' · día de entreno' : '')+'</p>'
+    + '<p class="hint">'+(x.real ? 'Apuntado en el diario' : 'Previsto')+': <b>'+n0(x.t.kcal)+'</b>'+(g.kcal?' de '+n0(g.kcal):'')+' kcal · '+n0(x.t.p)+' g de proteína'+(g === state.goalsT ? ' · día de entreno' : '')+'</p>'
     + '<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="sdLog">Ver diario</button><span class="grow"></span><button class="btn primary" type="button" id="sdPlan">Cambiar en Dieta</button></div></div></div>';
   document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
   on("sdPlan", () => { closeSheet(); dietMode = "plan"; planWeek = wk; go("dieta"); });
@@ -2386,7 +2420,7 @@ function renderDiet(){
     const items = log[m], s = sumItems(items);
     h += '<div class="meal"><div class="meal-h"><span class="mi">'+SV(MEAL_ICO[m],1.9)+'</span><b>'+m+'</b><small>'+(items.length ? n0(s.kcal)+' kcal · '+n0(s.p)+' g prot.' : '')+'</small><button type="button" class="add" data-add="'+m+'" aria-label="Añadir a '+m+'">'+PLUS+'</button></div>'
       + plannedRows(d, m) + quickPlatos(d, m)
-      + items.map((x,i) => '<button type="button" class="fi" data-it="'+m+'|'+i+'"><span class="n"><b>'+esc(x.name)+'</b><small>'+amountTxt(x)+' · P '+n0(x.p)+' · H '+n0(x.c)+' · G '+n0(x.f)+'</small></span><span class="k">'+n0(x.kcal)+'</span></button>').join("")
+      + items.map((x,i) => '<button type="button" class="fi" data-it="'+m+'|'+i+'"><span class="n"><b>'+(x.quick?'<i class="qtag">≈</i>':'')+esc(x.name)+'</b><small>'+(x.quick?'Improvisado':amountTxt(x))+' · P '+n0(x.p)+' · H '+n0(x.c)+' · G '+n0(x.f)+'</small></span><span class="k">'+n0(x.kcal)+'</span></button>').join("")
       + (items.length ? '<div class="meal-f"><button class="linkbtn" type="button" data-savecombo="'+m+'">Guardar como plato</button>'+(d!==addDays(td,-1)||true?'<button class="linkbtn" type="button" data-copy="'+m+'">Copiar a otro día</button>':'')+'</div>' : (state.log[addDays(d,-1)] && (state.log[addDays(d,-1)][m]||[]).length ? '<div class="meal-f"><button class="linkbtn" type="button" data-yest="'+m+'">Repetir lo de ayer</button></div>' : ''))
       + '</div>';
   });
@@ -2437,10 +2471,11 @@ function openAddFood(d, meal){
   };
   $sheet.innerHTML = '<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="grab"></div><h2 id="sT">Añadir a '+meal.toLowerCase()+'</h2>'
     +'<div class="field" style="margin-bottom:6px"><label for="mealSel">Comida</label><select id="mealSel">'+MEALS.map(m => '<option'+(m===meal?' selected':'')+'>'+m+'</option>').join("")+'</select></div>'
+    +'<button type="button" class="qlink" id="quick2"><i>≈</i><span><b>Improvisado</b><small>Sobras o imprevistos: solo kcal, no se guarda como plato</small></span></button>'
     +'<input class="srch" type="search" id="fq" placeholder="Buscar alimento: pollo, arroz, yogur…" autocomplete="off" aria-label="Buscar alimento">'
     +'<div class="tabs2"><button type="button" data-t="rec">Recientes</button><button type="button" data-t="all">Todos</button><button type="button" data-t="combo">Mis platos</button></div>'
     +'<div class="flist" id="flist"></div>'
-    +'<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="newFood">Crear alimento</button><button class="btn" type="button" id="newPlato">Crear plato</button><button class="btn" type="button" id="newRecipe">Crear receta</button><button class="btn" type="button" id="quick">Solo calorías</button><span class="grow"></span><button class="btn" type="button" id="close">Cerrar</button></div></div></div>';
+    +'<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="newFood">Crear alimento</button><button class="btn" type="button" id="newPlato">Crear plato</button><button class="btn" type="button" id="newRecipe">Crear receta</button><span class="grow"></span><button class="btn" type="button" id="close">Cerrar</button></div></div></div>';
   document.getElementById("mealSel").addEventListener("change", e => { meal = e.target.value; document.getElementById("sT").textContent = "Añadir a "+meal.toLowerCase(); });
   document.getElementById("fq").addEventListener("input", e => { q = e.target.value; draw(); });
   document.querySelectorAll(".tabs2 button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.t; q = ""; document.getElementById("fq").value = ""; draw(); }));
@@ -2448,7 +2483,7 @@ function openAddFood(d, meal){
   on("close", closeSheet);
   on("newFood", () => openFood(null, document.getElementById("fq").value, f => openAmount(d, meal, f), () => openAddFood(d, meal)));
   on("newRecipe", () => openRecipe(null, f => openAmount(d, meal, f), () => openAddFood(d, meal)));
-  on("quick", () => openQuick(d, meal));
+  on("quick2", () => openQuick(d, meal));
   on("newPlato", () => openPlato(null, meal, c => { closeSheet(); addCombo(d, meal, c.id); }, () => openAddFood(d, meal)));
   if (!recent().length) tab = "all";
   draw();
@@ -2493,9 +2528,9 @@ function openEntry(d, meal, i){
   on("del", () => { const l = dayLog(d); l[meal].splice(i,1); save(); closeSheet(); render(); toast("Quitado"); });
 }
 function openQuick(d, meal){
-  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Apuntar rápido</h2>'
-    +'<p class="hint" style="margin:-8px 0 12px">Para cuando comes fuera y solo sabes lo aproximado.</p>'
-    +'<div class="field"><label for="qn">Qué</label><input type="text" id="qn" maxlength="40" placeholder="Menú del día" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px"></div>'
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sT" novalidate><div class="grab"></div><h2 id="sT">Improvisado</h2>'
+    +'<p class="hint" style="margin:-8px 0 12px">Para sobras, imprevistos o comer fuera: con lo aproximado basta. Cuenta en el día, pero no se guarda en «Mis platos».</p>'
+    +'<div class="field"><label for="qn">Qué</label><input type="text" id="qn" maxlength="40" placeholder="Improvisado (opcional: sobras de filete y patatas…)" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px"></div>'
     +'<div class="grid2"><div class="field"><label for="qk">Kcal</label><input type="number" id="qk" inputmode="numeric" placeholder="700"></div><div class="field"><label for="qp">Proteína (g)</label><input type="number" id="qp" inputmode="decimal" placeholder="opcional"></div>'
     +'<div class="field"><label for="qc">Hidratos (g)</label><input type="number" id="qc" inputmode="decimal" placeholder="opcional"></div><div class="field"><label for="qf">Grasa (g)</label><input type="number" id="qf" inputmode="decimal" placeholder="opcional"></div></div>'
     +'<div class="actions"><button class="btn" type="button" id="back">Volver</button><span class="grow"></span><button class="btn primary" type="submit">Añadir</button></div></form></div>';
@@ -2506,7 +2541,7 @@ function openQuick(d, meal){
     const k = num(document.getElementById("qk").value); if (!(k > 0)) { toast("Escribe las calorías"); return; }
     const l = dayLog(d); state.log[d] = l;
     swapDone();
-    l[meal].push({id:uid(), name:document.getElementById("qn").value.trim() || "Comida rápida", g:0, kcal:k, p:num(document.getElementById("qp").value), c:num(document.getElementById("qc").value), f:num(document.getElementById("qf").value)});
+    l[meal].push({id:uid(), name:document.getElementById("qn").value.trim() || "Improvisado", quick:true, g:0, kcal:k, p:num(document.getElementById("qp").value), c:num(document.getElementById("qc").value), f:num(document.getElementById("qf").value)});
     save(); closeSheet(); render(); toast("Añadido · "+n0(k)+" kcal");
   });
 }
@@ -2628,6 +2663,10 @@ function renderSettings(){
       +'<div class="grid2">'+gi("tk","Kcal",T.kcal,"2600")+gi("tp","Proteína (g)",T.p,"160")+gi("tc","Hidratos (g)",T.c,"310")+gi("tf","Grasa (g)",T.f,"75")+'</div><button class="btn primary" type="button" id="saveT">Guardar</button></div>'; })()
     +'<div class="card"><h2>Objetivo semanal</h2><p>Cuántos días quieres entrenar cada semana. Si lo cumples semana tras semana, sumas racha.</p>'
     +'<div class="stepper"><button type="button" id="wgMinus" aria-label="Menos">−</button><b>'+(state.weekGoal||0)+'</b><button type="button" id="wgPlus" aria-label="Más">+</button><span>'+(state.weekGoal ? 'días por semana' : 'sin objetivo')+'</span></div></div>'
+    +'<div class="card"><h2>Frases de la semana</h2><p>Las que salen en la pestaña Semana: una por línea. Cada semana sale una distinta.</p>'
+      +'<div class="field"><label for="frN">Frases de cada semana</label><textarea id="frN" rows="6" class="frta">'+esc(((state.semFr&&state.semFr.length)?state.semFr:SEM_FR).join("\n"))+'</textarea></div>'
+      +'<div class="field"><label for="frO">Cuando cumples la semana</label><textarea id="frO" rows="4" class="frta">'+esc(((state.semOk&&state.semOk.length)?state.semOk:SEM_OK).join("\n"))+'</textarea></div>'
+      +'<div class="actions" style="margin-top:4px"><button class="btn" type="button" id="frReset">Volver a las de la app</button><span class="grow"></span><button class="btn primary" type="button" id="frSave">Guardar</button></div></div>'
     +'<div class="card"><h2>Vibración</h2><p>Al marcar series, terminar el descanso, conseguir récords y añadir comida.</p>'
     +'<div class="seg" style="grid-template-columns:1fr 1fr" role="radiogroup" aria-label="Vibración"><input type="radio" name="vib" id="vib1" value="1"'+(state.vibrate!==false?' checked':'')+'><label for="vib1">Activada</label><input type="radio" name="vib" id="vib0" value="0"'+(state.vibrate===false?' checked':'')+'><label for="vib0">Desactivada</label></div></div>'
     +'<div class="card"><h2>Descanso por defecto</h2><p>El tiempo de descanso para los ejercicios nuevos. En cada rutina puedes cambiarlo por ejercicio.</p>'
@@ -2664,6 +2703,9 @@ function renderSettings(){
   document.getElementById("fq").addEventListener("input", e => { foodQ = e.target.value; drawFoods(); });
   on("saveT", () => { state.goalsT = {kcal:num(document.getElementById("tk").value), p:num(document.getElementById("tp").value), c:num(document.getElementById("tc").value), f:num(document.getElementById("tf").value)}; save(); render(); toast(state.goalsT.kcal ? "Objetivos de entreno guardados" : "Sin objetivos de entreno"); });
   on("saveG", () => { state.goals = {kcal:num(document.getElementById("gk").value), p:num(document.getElementById("gp").value), c:num(document.getElementById("gc").value), f:num(document.getElementById("gf").value)}; delete state.goalsEx; save(); render(); toast("Objetivos guardados"); });
+  on("frSave", () => { const rd = id => document.getElementById(id).value.split("\n").map(x => x.trim().replace(/^["“«]+|["”»]+$/g, "")).filter(Boolean);
+    state.semFr = rd("frN"); state.semOk = rd("frO"); save(); toast("Frases guardadas"); render(); });
+  on("frReset", () => { delete state.semFr; delete state.semOk; save(); toast("Frases de la app recuperadas"); render(); });
   on("wgMinus", () => { state.weekGoal = Math.max(0, (state.weekGoal||0)-1); save(); render(); });
   on("wgPlus", () => { state.weekGoal = Math.min(7, (state.weekGoal||0)+1); save(); render(); });
   $view.querySelectorAll('input[name=vib]').forEach(x => x.addEventListener("change", () => { state.vibrate = x.value === "1"; save(); if (state.vibrate) buzz(30); toast(state.vibrate ? "Vibración activada" : "Vibración desactivada"); }));
